@@ -1,0 +1,25 @@
+meta:
+  title: EU AI Act — maximum administrative fines
+  baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
+  source:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+  verified_on: 2026-12-05
+  notes: >
+    Maximum amounts; actual fines depend on the circumstances (Art. 99(7)). For SMEs and start-ups
+    the lower of the two amounts applies (Art. 99(6)); check the consolidated text for any extension
+    of this relief by Regulation (EU) 2026/1744.
+
+tiers:
+  - article: Art. 99(3)
+    applies_to: Prohibited practices (Article 5)
+    max: EUR 35 million or 7% of total worldwide annual turnover, whichever is higher
+  - article: Art. 99(4)
+    applies_to: Most other operator obligations, including high-risk requirements and Article 50 transparency
+    max: EUR 15 million or 3% of total worldwide annual turnover, whichever is higher
+  - article: Art. 99(5)
+    applies_to: Supplying incorrect, incomplete or misleading information to notified bodies or authorities
+    max: EUR 7.5 million or 1% of total worldwide annual turnover, whichever is higher
+  - article: Art. 101
+    applies_to: Providers of general-purpose AI models
+    max: EUR 15 million or 3% of total worldwide annual turnover, whichever is higher

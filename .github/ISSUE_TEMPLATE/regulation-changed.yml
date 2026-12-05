@@ -1,0 +1,54 @@
+name: Regulation changed
+description: A law, guideline, standard or date that Governance Kit relies on has changed.
+title: "[Regulation changed] "
+labels: ["regulation-change", "knowledge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for flagging this. Regulatory accuracy is the most important thing in this project.
+        Please link the **official source** (EUR-Lex, the European Commission, the AI Office, ISO, NIST, DAMA…), not only a news article.
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework
+      options:
+        - EU AI Act (Regulation (EU) 2024/1689)
+        - Commission guidelines / delegated or implementing act under the AI Act
+        - Harmonised standard (CEN-CENELEC)
+        - ISO/IEC 42001
+        - NIST AI RMF
+        - DAMA-DMBOK
+        - GDPR / other EU law
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What changed?
+      description: Which article, annex, clause, date or obligation is affected, and how.
+      placeholder: "Example: Annex III high-risk obligations now apply from … instead of …"
+    validations:
+      required: true
+  - type: input
+    id: official-source
+    attributes:
+      label: Official source (link)
+      placeholder: https://eur-lex.europa.eu/...
+    validations:
+      required: true
+  - type: input
+    id: effective-date
+    attributes:
+      label: Date the change applies from
+      placeholder: YYYY-MM-DD
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected files or skills (if known)
+      placeholder: knowledge/eu-ai-act/timeline.yaml, ai-governance-xray
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

@@ -1,0 +1,8 @@
+# Knowledge files copied into references/knowledge/ by scripts/build.py
+eu-ai-act/scope-and-roles.yaml
+eu-ai-act/prohibited-practices.yaml
+eu-ai-act/annex-iii.yaml
+eu-ai-act/transparency.yaml
+eu-ai-act/obligations.yaml
+eu-ai-act/timeline.yaml
+eu-ai-act/penalties.yaml

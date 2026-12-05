@@ -1,0 +1,81 @@
+meta:
+  title: EU AI Act — prohibited AI practices (Article 5)
+  baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
+  source:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+  verified_on: 2026-12-05
+  notes: >
+    Own summaries, not the legal text. Each prohibition has conditions and, in some cases, exceptions;
+    a match here means "check the full article", not "prohibited". Commission Guidelines on prohibited
+    AI practices (February 2025) explain the scope. Penalty tier: Art. 99(3).
+
+applies_from:
+  original: 2025-02-02
+  added_by_2026_1744: 2026-12-02
+
+practices:
+  - id: manipulation
+    article: Art. 5(1)(a)
+    summary: >
+      Subliminal, purposefully manipulative or deceptive techniques that materially distort a person's
+      behaviour by impairing informed decision-making, causing or likely to cause significant harm.
+    signals: ["dark patterns driven by AI", "covert persuasion", "deceptive voice or chat agents"]
+
+  - id: exploiting-vulnerabilities
+    article: Art. 5(1)(b)
+    summary: >
+      Exploiting vulnerabilities due to age, disability or a specific social or economic situation to
+      materially distort behaviour, causing or likely to cause significant harm.
+    signals: ["targeting children", "targeting people in financial distress"]
+
+  - id: social-scoring
+    article: Art. 5(1)(c)
+    summary: >
+      Evaluating or classifying people over time based on social behaviour or personal traits, where the
+      score leads to detrimental treatment in unrelated contexts or treatment that is unjustified or
+      disproportionate.
+    signals: ["behaviour scores used across contexts", "citizen or customer trust scores"]
+
+  - id: crime-prediction-profiling
+    article: Art. 5(1)(d)
+    summary: >
+      Assessing the risk that a person will commit a crime based solely on profiling or personality
+      traits (support for human assessment based on objective, verifiable facts is excluded).
+    signals: ["predictive policing of individuals", "fraud 'propensity' scores based only on profile"]
+
+  - id: facial-scraping
+    article: Art. 5(1)(e)
+    summary: Building or expanding facial recognition databases through untargeted scraping of images from the internet or CCTV.
+    signals: ["face databases built from web images"]
+
+  - id: emotion-recognition-work-education
+    article: Art. 5(1)(f)
+    summary: >
+      Inferring emotions of people in the workplace or in education institutions, except for medical
+      or safety reasons.
+    signals: ["call-centre agent emotion monitoring", "employee mood analytics", "student engagement via facial expression"]
+
+  - id: biometric-categorisation-sensitive
+    article: Art. 5(1)(g)
+    summary: >
+      Biometric categorisation that deduces race, political opinions, trade union membership, religious
+      or philosophical beliefs, sex life or sexual orientation (lawful labelling or filtering of lawfully
+      acquired datasets in law enforcement is excluded).
+    signals: ["inferring sensitive traits from faces or voices"]
+
+  - id: realtime-rbi-law-enforcement
+    article: Art. 5(1)(h)
+    summary: >
+      Real-time remote biometric identification in publicly accessible spaces for law enforcement,
+      except in narrowly defined cases with prior authorisation (Art. 5(2)-(7)).
+    signals: ["live facial recognition in public spaces by police"]
+
+  - id: intimate-imagery-csam
+    article: Art. 5 (point added by Regulation (EU) 2026/1744 — verify point reference in the consolidated text)
+    applies_from: 2026-12-02
+    summary: >
+      Placing on the market, putting into service or using AI systems that generate or manipulate
+      non-consensual intimate imagery of identifiable people ("nudification") or child sexual abuse
+      material.
+    signals: ["image generators without safeguards against intimate deepfakes"]

@@ -1,0 +1,21 @@
+name: Skill idea
+description: Propose a new skill or a change to an existing one.
+title: "[Skill] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What governance task should it help with?
+      description: Who does this task today, and what do they produce at the end?
+    validations:
+      required: true
+  - type: textarea
+    id: frameworks
+    attributes:
+      label: Frameworks and sources
+      placeholder: EU AI Act Art. 27, ISO/IEC 42001 clause 6.1.4, DAMA-DMBOK …
+  - type: textarea
+    id: output
+    attributes:
+      label: What should the output look like?

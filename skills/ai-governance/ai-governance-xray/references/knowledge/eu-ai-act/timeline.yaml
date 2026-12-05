@@ -1,0 +1,89 @@
+meta:
+  title: EU AI Act — application timeline
+  baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI; OJ L 24.7.2026, in force 27.7.2026)
+  source:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+    - https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline
+  verified_on: 2026-12-05
+  notes: >
+    Dates are application dates under Article 113 as amended. Regulation (EU) 2026/1744 postponed
+    the high-risk dates (Annex III and Annex I) and added new Article 5 prohibitions with their own
+    date; it did not move the other dates. Re-verify against the consolidated text on EUR-Lex.
+
+milestones:
+  - date: 2024-08-01
+    status: applies
+    what: Entry into force of the AI Act.
+    articles: ["Art. 113"]
+
+  - date: 2025-02-02
+    status: applies
+    what: >
+      General provisions (scope, definitions), AI literacy, and the original prohibited practices.
+    articles: ["Art. 1-4", "Art. 5"]
+    notes: Article 4 (AI literacy) was replaced by Regulation (EU) 2026/1744; the amended text applies from 27 July 2026.
+
+  - date: 2025-08-02
+    status: applies
+    what: >
+      Obligations for providers of general-purpose AI (GPAI) models; governance bodies (AI Office,
+      AI Board); notified bodies framework; penalties framework.
+    articles: ["Art. 51-56", "Chapter VII", "Art. 99-101"]
+    notes: GPAI models placed on the market before this date have until 2 August 2027 to comply (Art. 111(3)).
+
+  - date: 2026-07-27
+    status: applies
+    what: Regulation (EU) 2026/1744 (Digital Omnibus on AI) enters into force, including the amended Article 4 (AI literacy).
+    articles: ["Art. 4 (as amended)"]
+
+  - date: 2026-08-02
+    status: applies
+    what: >
+      General date of application: transparency obligations for certain AI systems, national
+      enforcement and penalties for obligations already in application, regulatory sandboxes.
+    articles: ["Art. 50", "Art. 57", "Art. 99"]
+
+  - date: 2026-12-02
+    status: applies
+    what: >
+      New prohibited practices added by Regulation (EU) 2026/1744 apply (AI systems that generate or
+      manipulate non-consensual intimate imagery of identifiable people or child sexual abuse material).
+      Also the end of the transition for Article 50(2) marking duties for generative systems placed on the
+      market before 2 August 2026.
+    articles: ["Art. 5 (as amended)", "Art. 50(2)"]
+
+  - date: 2027-08-02
+    status: upcoming
+    what: Deadline for GPAI models placed on the market before 2 August 2025 to comply.
+    articles: ["Art. 111(3)"]
+
+  - date: 2027-12-02
+    status: upcoming
+    what: >
+      High-risk obligations apply to AI systems in the Annex III areas (stand-alone high-risk systems),
+      including provider requirements and deployer obligations such as Article 26 and the FRIA under Article 27.
+    articles: ["Art. 6(2)", "Annex III", "Chapter III"]
+    notes: Originally 2 August 2026; postponed by Regulation (EU) 2026/1744.
+
+  - date: 2028-08-02
+    status: upcoming
+    what: >
+      High-risk obligations apply to AI systems that are safety components of, or are themselves,
+      products covered by the Union harmonisation legislation in Annex I.
+    articles: ["Art. 6(1)", "Annex I"]
+    notes: Originally 2 August 2027; postponed by Regulation (EU) 2026/1744.
+
+  - date: 2030-08-02
+    status: upcoming
+    what: >
+      Backstop for high-risk AI systems already on the market and intended to be used by public
+      authorities: providers and deployers must comply by this date.
+    articles: ["Art. 111(2)"]
+
+legacy_systems:
+  summary: >
+    Under Article 111(2), high-risk systems placed on the market or put into service before their
+    application date are caught only if their design changes significantly after that date, except
+    systems intended for use by public authorities, which must comply by 2 August 2030.
+  articles: ["Art. 111(2)"]

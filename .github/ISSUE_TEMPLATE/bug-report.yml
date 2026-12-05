@@ -1,0 +1,39 @@
+name: Wrong or weak output
+description: A skill produced an incorrect, unclear or unhelpful result.
+title: "[Output] "
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: ai-governance-xray
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: AI tool and model
+      placeholder: "Claude Code / Copilot in VS Code / ChatGPT … and the model"
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked
+      description: Remove anything confidential. Fictional details are fine.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+      description: Cite the article or clause if the problem is legal accuracy.
+    validations:
+      required: true
