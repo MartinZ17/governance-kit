@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-05
+
+### Changed
+- `ai-governance-xray` v0.1.1: instructions shortened to fit 8,000-character instruction boxes in chat products (e.g. Microsoft 365 Copilot agents); same lenses, gap hunter and output rules.
+- Prompt packs replaced by chat packs per skill: `instructions.md` (paste into an agent or Gem), `knowledge.txt` (upload as knowledge) and `all-in-one.txt` (upload into any AI chat).
+- README rewritten around chat apps, including free plans.
+
+### Added
+- Build check that every SKILL.md body is at most 7,500 characters.
+- Release workflow: pushing a `v*` tag publishes a GitHub release with the skill ZIP and chat-pack ZIP.
+
 ## [0.1.0] — 2026-12-05
 
 ### Added

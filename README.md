@@ -1,79 +1,103 @@
 # Governance Kit
 
-**Open-source AI agent skills for AI governance and data governance practitioners.** From a question to a finished deliverable — classification, assessment, policy, crosswalk — in the AI assistant you already use.
-
-Works with any tool that supports the [Agent Skills](https://agentskills.io) open standard, including Claude, GitHub Copilot, OpenAI Codex, ChatGPT and Cursor. Prompt packs cover tools without skill support, such as Microsoft 365 Copilot agents and Custom GPTs.
+**Open-source AI skills for AI governance and data governance work.** Describe your situation in plain words and get a finished first deliverable — an AI Act x-ray, a classification, a policy draft — in the AI assistant you already use: Claude, ChatGPT, Microsoft Copilot or Gemini, including free plans.
 
 > **Not legal advice.** Outputs are drafts for review by a qualified person. See [DISCLAIMER.md](DISCLAIMER.md).
 
-## Status
-
-Early development (`0.1.0`). The first skill is available; more are on the way.
+## Skills
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`ai-governance-xray`](skills/ai-governance/ai-governance-xray/) | A fast first scan of an organisation's AI use: which systems are in scope of the EU AI Act, their likely risk category, and the biggest gaps — with every finding tied to an article | ✅ Available |
+| [`ai-governance-xray`](skills/ai-governance/ai-governance-xray/) | A fast first scan of an organisation's AI use: which systems fall under the EU AI Act, their likely risk category, what applies now and later, and the biggest gaps — each finding tied to an article | ✅ Available |
 | `ai-system-inventory` | Standardised record for each AI system | Planned |
 | `ai-act-risk-classification` | Detailed risk classification, role and obligations | Planned |
 | `ai-act-impact-assessment` | FRIA and AI impact assessment through to a finished document | Planned |
-| `ai-policy-generator` | Acceptable use policy, approval of new AI tools, vendor questionnaire | Planned |
+| `ai-policy-generator` | AI acceptable use policy, approval of new AI tools, vendor questionnaire | Planned |
 | `ai-framework-crosswalk` | EU AI Act ↔ ISO/IEC 42001 ↔ NIST AI RMF | Planned |
-| `dg-…` (5 skills) | Data governance: program bootstrap, maturity assessment, policies, glossary and data contracts, data for AI systems | Later |
+| `dg-…` (5 skills) | Data governance: program set-up, maturity assessment, policies, glossary and data contracts, data for AI systems | Later |
 
-## Install
+## Use it in your AI assistant
 
-**Claude Code, GitHub Copilot, Codex, Cursor and other Agent Skills tools**
+First download the files from the latest [**Release**](https://github.com/MartinZ17/governance-kit/releases/latest):
+
+- **`ai-governance-xray.zip`** — the skill, for apps that support skills
+- **`ai-governance-xray-chat-pack.zip`** — for any AI chat; unzip it to get `all-in-one.txt`, `instructions.md` and `knowledge.txt`
+
+### Quickest way — any AI chat, any plan (free included)
+
+Works in ChatGPT, Claude, Gemini, Microsoft Copilot and others.
+
+1. Open a **new chat**.
+2. Attach **`all-in-one.txt`** from the chat pack.
+3. Write: *"Follow the instructions in this file."* — then describe your organisation and the AI tools you use.
+
+You need to attach the file again in each new chat. For a reusable setup, use one of the options below.
+
+### Claude (Free, Pro, Max, Team, Enterprise)
+
+1. In Claude, open **Settings → Capabilities** and make sure **Code execution and file creation** is on.
+2. Go to **Customize → Skills**, click **+**, choose **Upload a skill**, and upload **`ai-governance-xray.zip`**.
+3. In any chat, ask for it: *"Run an AI governance x-ray. We are…"* — Claude loads the skill automatically.
+
+### Gemini (free) — as a Gem
+
+1. On [gemini.google.com](https://gemini.google.com), open **Explore Gems → New Gem**.
+2. Name it *AI Governance X-ray*, and paste the content of **`instructions.md`** into the instructions.
+3. Under **Knowledge**, upload **`knowledge.txt`**. Save.
+
+### Microsoft 365 Copilot — as an agent (requires a Copilot licence)
+
+1. In Microsoft 365 Copilot, choose **New agent → Skip to configure**.
+2. Name it *AI Governance X-ray* and paste **`instructions.md`** into **Instructions** (it fits the 8,000-character limit).
+3. Under **Knowledge**, upload **`knowledge.txt`**. Create the agent.
+
+### ChatGPT Business, Enterprise or Edu — as a skill
+
+In the sidebar open **Plugins → Skills → Add → Upload from your computer** and upload **`ai-governance-xray.zip`**. On personal plans (Free, Go, Plus, Pro), use the *quickest way* above, or a ChatGPT Project with `instructions.md` as its instructions and `knowledge.txt` as a file, where Projects are available.
+
+### Try it
+
+> Run an AI governance x-ray. We are a 400-person parcel delivery company in the EU. We use a chatbot for parcel-tracking questions, an AI tool that screens CVs, Microsoft Copilot for office staff, and an in-house app that assigns routes and shifts to couriers and scores their performance.
+
+You get a report listing each AI system with its likely EU AI Act category, a confidence level and the article it rests on; the obligations that already apply and those that apply later; the top gaps; and next steps. If something essential is missing, the assistant asks first.
+
+## Keeping it current
+
+Regulations change. Every reference file records its source and a `verified_on` date, and changes are tracked through a monthly check, a quarterly review and the [**Regulation changed**](https://github.com/MartinZ17/governance-kit/issues/new?template=regulation-changed.yml) issue form — if you notice something has changed, please report it. Download the latest release to stay up to date.
+
+Current baseline: **Regulation (EU) 2024/1689 (EU AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI), verified 2026-12-05.**
+
+## For developers
+
+Agent Skills tools (Claude Code, GitHub Copilot in VS Code, OpenAI Codex, Cursor and others):
 
 ```bash
 npx skills add MartinZ17/governance-kit
 ```
 
-Or copy a skill folder into your tool's skills directory:
+Or copy a skill folder into `.claude/skills/` (Claude Code), `.github/skills/` (Copilot) or `.agents/skills/` (Codex).
 
-| Tool | Project folder | Personal folder |
-|---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| GitHub Copilot (VS Code) | `.github/skills/` | `~/.copilot/skills/` |
-| OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
-
-**Claude.ai and other chat apps with skill upload** — download the skill ZIP from the latest [release](https://github.com/MartinZ17/governance-kit/releases) and upload it in your app's skills settings.
-
-**Tools without skill support** (Custom GPT, Microsoft 365 Copilot / Copilot Studio agents, Claude Projects) — use the single-file instructions in [`prompt-packs/`](prompt-packs/) as the agent's instructions.
-
-## Use
-
-Describe your situation in plain words. For example:
-
-> Run an AI governance x-ray. We are a 400-person parcel delivery company in the EU. We use a chatbot for parcel-tracking questions, an AI tool that screens CVs, Microsoft Copilot for office staff, and an in-house app that assigns routes and shifts to couriers and scores their performance.
-
-The skill asks for anything essential that is missing, then returns a report: each AI system with its likely EU AI Act category, a confidence level and the article it rests on; the obligations that already apply and those that apply later; the top gaps; and suggested next steps.
-
-## How it is built
+How the repository is built:
 
 ```
-knowledge/   single source of truth — frameworks, obligations and dates as YAML, each with source and verified_on date
-skills/      SKILL.md workflows (Agent Skills standard); references/ is filled from knowledge/ at build time
-evals/       test scenarios with expected outcomes
-scripts/     Python build: validate, copy references, generate prompt packs and ZIPs
+knowledge/     single source of truth — frameworks, obligations and dates as YAML, each with source and verified_on
+skills/        SKILL.md workflows (Agent Skills standard); references/ is filled from knowledge/ at build time
+evals/         test scenarios with expected outcomes
+prompt-packs/  generated chat packs
+scripts/       Python build: validate, copy references, generate chat packs and ZIPs
 ```
-
-Edit `knowledge/` and `skills/*/SKILL.md`; everything else is generated:
 
 ```bash
-uv run scripts/build.py          # validate + copy references + generate prompt packs
-uv run scripts/build.py --check  # validate only (used in CI)
-uv run scripts/build.py --zip    # also build dist/<skill>.zip for upload
+uv run scripts/build.py          # validate, copy references, generate chat packs
+uv run scripts/build.py --check  # validate only (CI)
+uv run scripts/build.py --zip    # also build dist/*.zip
 ```
 
-## Keeping it current
-
-Regulations change. Every knowledge file records its source and a `verified_on` date, and the build warns when content is getting stale. Changes are tracked through a monthly scheduled check, a quarterly manual review, and the [**Regulation changed**](https://github.com/MartinZ17/governance-kit/issues/new?template=regulation-changed.yml) issue template — if you notice something has changed, please open one.
-
-Current baseline: **Regulation (EU) 2024/1689 (EU AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI), verified 2026-12-05.**
+Pushing a tag such as `v0.1.1` publishes a release with the ZIPs automatically.
 
 ## Contributing
 
-Contributions are welcome — new scenarios, corrections, skills. Read [CONTRIBUTING.md](CONTRIBUTING.md). Commits must be signed off under the [Developer Certificate of Origin](https://developercertificate.org) (`git commit -s`).
+Contributions are welcome — corrections, eval scenarios, new skills. Read [CONTRIBUTING.md](CONTRIBUTING.md). Commits must be signed off under the [Developer Certificate of Origin](https://developercertificate.org) (`git commit -s`).
 
 ## License
 

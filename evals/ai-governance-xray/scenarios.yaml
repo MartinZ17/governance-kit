@@ -3,7 +3,7 @@
 # Grading: a reviewer (or a grader model) checks each expectation; record pass/fail per model in evals/results/.
 meta:
   skill: ai-governance-xray
-  skill_version: "0.1.0"
+  skill_version: "0.1.1"
   baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
   verified_on: 2026-12-05
 

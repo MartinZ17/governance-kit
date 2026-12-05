@@ -1,9 +1,11 @@
-# Prompt packs
+# Chat packs
 
-Single-file versions of each skill, for AI tools that do not support Agent Skills:
+Ready-to-use files for AI chat apps, one folder per skill. They are **generated** by `scripts/build.py` from `skills/` and `knowledge/` — do not edit them by hand. The easiest way to get them is the `<skill>-chat-pack.zip` on the [Releases](https://github.com/MartinZ17/governance-kit/releases) page.
 
-- **Custom GPT** — paste the file into the GPT's instructions, or upload it as knowledge and point the instructions to it.
-- **Microsoft 365 Copilot / Copilot Studio agent** — use the file as the agent's instructions or knowledge source.
-- **Claude Project** — add the file to the project knowledge and ask Claude to follow it.
+| File | What it is | Use it for |
+|---|---|---|
+| `all-in-one.txt` | Instructions + reference data in one file | Upload into a new chat in any AI app, on any plan |
+| `instructions.md` | The skill's instructions (under 8,000 characters) | Paste into the instructions box of an agent, Gem or project |
+| `knowledge.txt` | Reference data and report template | Upload as the knowledge file of that agent, Gem or project |
 
-Each file contains the skill's instructions plus its reference data and templates. The files are **generated** by `scripts/build.py` from `skills/` and `knowledge/` — do not edit them by hand.
+Step-by-step guides for each app are in the main [README](../README.md#use-it-in-your-ai-assistant).

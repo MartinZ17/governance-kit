@@ -1,0 +1,34 @@
+name: Release
+
+# Push a tag like v0.1.1 to publish a GitHub release with downloadable
+# skill ZIPs and chat packs for people who don't use Git.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Validate
+        run: uv run scripts/build.py --check
+      - name: Build ZIPs
+        run: uv run scripts/build.py --zip
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
+          body: |
+            **Not legal advice.** Outputs are drafts for review by a qualified person.
+
+            ### Which file do I need?
+            - **`<skill>.zip`** — upload as a skill in Claude (Customize > Skills), ChatGPT workspaces with skills, or any Agent Skills tool.
+            - **`<skill>-chat-pack.zip`** — for any AI chat on any plan (ChatGPT, Gemini, Copilot, Claude): unzip and upload `all-in-one.txt` into a new chat, or paste `instructions.md` into an agent/Gem and upload `knowledge.txt`.
+
+            Step-by-step guides: see the README.
