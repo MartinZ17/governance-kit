@@ -2,9 +2,9 @@
 
 **For:** {department heads / system owners} · **Return by:** {date} · **Contact:** {inventory owner}
 
-We are building a register of every AI system we build, buy or use, as recommended by NIST AI RMF (GOVERN 1.6), needed to set the scope of an AI management system (ISO/IEC 42001 clause 4.3), and the basis for knowing which EU AI Act duties apply to us. Fill in one form per tool and per purpose. "Don't know" is a fine answer.
+We are making a list of every AI tool we build, buy or use. We need it to know which EU AI Act rules apply to us and to keep AI use under control. Fill in one form per tool and per purpose. "Don't know" is a fine answer; nobody is being tested.
 
-**What counts as AI:** software that learns from data or infers its outputs — predictions, scores, rankings, recommendations, generated text, images or audio — rather than only following rules people wrote (Art. 3(1)). If unsure, include it; we will sort it out.
+**What counts as AI:** software that learns from data or infers its outputs — predictions, scores, rankings, recommendations, generated text, images or audio — rather than only following rules people wrote. If unsure, include it; we will sort it out.
 
 **Don't forget:** AI features inside software you already use (CRM, HR, helpdesk, ERP, security), office assistants and meeting transcription, public AI tools staff use on their own, pilots, and tools being bought.
 
@@ -39,4 +39,4 @@ We are building a register of every AI system we build, buy or use, as recommend
 
 ---
 
-*Produced with Governance Kit (ai-system-inventory). Not legal advice.*
+*Produced with Governance Kit (ai-system-inventory). Not legal advice. Basis: NIST AI RMF GOVERN 1.6; ISO/IEC 42001 clause 4.3; EU AI Act Art. 3(1) for the definition of AI.*

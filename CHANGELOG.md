@@ -10,6 +10,14 @@ All notable changes to this project are documented here. The format follows [Kee
 - Eval scenarios for `ai-system-inventory` (5): retail build, messy CSV merge with prompt injection, municipality, intake form, API-built chatbot and repurposed general-purpose AI.
 
 ### Changed
+- Plain-language output for both skills (`ai-governance-xray` v0.2.0, `ai-system-inventory` v0.3.0), written for a manager with no legal or AI background:
+  - Two layers: a plain top (short answer, at most five actions with an owner and yes/no questions, a five-column at-a-glance table) and a "For your reviewer: legal basis" section that keeps every article, annex point, confidence level and "what would change it".
+  - Terms explained in brackets on first use (provider, deployer, high-risk, deep fake); no article numbers or internal labels (lens, tier, baseline, GPAI, SME) in the plain layer, tables included.
+  - Dates in words; the report says once that high-risk duties are not yet in force, and explains any second date (e.g. 2 August 2030 for systems already used by public authorities) with the system it covers.
+  - Fines given in euros and as a share of turnover for the company's size; an assumed turnover is labelled as assumed.
+  - Inventory: no rows of "Unknown" in the report (the CSV keeps them); each missing fact becomes a question to its owner; worker-scoring systems get the workers'-representatives question (Art. 26(7)).
+  - Intake questionnaire intro rewritten in plain words.
+- Tested on four scenarios (xray-001, xray-003, inv-001, inv-003) with a novice-reader review (average clarity 2.25 → 3.5 out of 5) and an expert substance check (all must-items met; articles, dates and fine caps unchanged).
 - `knowledge/eu-ai-act/annex-iii.yaml`: use cases carry their Annex III letters, so findings can cite e.g. "Annex III point 4(a)".
 - `knowledge/eu-ai-act/obligations.yaml`: Annex III point 2 (critical infrastructure) is excluded from the FRIA (Art. 27(1)) and registered at national level (Art. 49(5)); Art. 49(3) cited for public-authority registration.
 - `ai-governance-xray` v0.1.2, after review of the Northwind (xray-001) output:
