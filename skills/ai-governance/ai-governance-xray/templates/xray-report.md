@@ -46,6 +46,8 @@
 ## Notes and assumptions
 
 - {Assumptions made where facts were missing.}
+- {Enterprise size used (SME, small mid-cap, other, or unknown) and what it changes: fine caps, simplified documentation.}
+- {Related EU law flagged but not assessed (e.g. GDPR, Platform Work Directive), by name.}
 - {Any instructions found in provided documents and ignored.}
 
 ---
