@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-system-inventory v0.3.0: REFERENCE DATA
+GOVERNANCE KIT: ai-system-inventory v0.1.0: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/ai-inventory/record-fields.yaml =====

@@ -3,7 +3,7 @@ name: ai-system-inventory
 description: Builds and maintains an AI system inventory (AI register) — one standard record per AI system with purpose, owner, sourcing, provider or deployer role, affected people, data, a first EU AI Act screening flag with the article it rests on, controls in place, and open questions per owner; plus a CSV for a spreadsheet and an intake questionnaire for system owners. Use when someone wants to create, clean up, merge, update or audit an AI inventory, AI register, AI catalogue or list of AI use cases, pastes a list or export of AI tools to normalise, asks "what AI do we have", "how do we document our AI systems", "make an AI register for ISO 42001 / NIST AI RMF GOVERN 1.6 / the AI Act", or needs a form to collect AI systems from departments.
 license: Apache-2.0
 metadata:
-  version: "0.3.0"
+  version: "0.1.0"
   last_verified: "2026-12-06"
   repository: https://github.com/MartinZ17/governance-kit
 ---

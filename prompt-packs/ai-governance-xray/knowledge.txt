@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-governance-xray v0.2.0: REFERENCE DATA
+GOVERNANCE KIT: ai-governance-xray v0.1.2: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/eu-ai-act/annex-iii.yaml =====

@@ -1,6 +1,6 @@
 [project]
 name = "governance-kit"
-version = "0.2.0"
+version = "0.1.2"
 description = "Open-source AI agent skills for AI governance and data governance practitioners"
 readme = "README.md"
 license = "Apache-2.0"

@@ -3,7 +3,7 @@ name: ai-governance-xray
 description: Fast first scan of an organisation's AI use against the EU AI Act. Lists each AI system, decides whether it is in scope, the organisation's role (provider or deployer), and its likely risk tier (prohibited, high-risk, transparency, GPAI, minimal), each with a confidence level and the article it rests on; then shows which obligations already apply, which come later, and the top gaps. Use when someone asks for an AI governance x-ray, quick scan, health check, gap analysis or first assessment, asks "does the AI Act apply to us", "which of our AI tools are high-risk", or describes the AI tools their company uses and wants to know where they stand.
 license: Apache-2.0
 metadata:
-  version: "0.2.0"
+  version: "0.1.2"
   last_verified: "2026-12-06"
   repository: https://github.com/MartinZ17/governance-kit
 ---
