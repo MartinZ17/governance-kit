@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-governance-xray v0.2.0
+GOVERNANCE KIT: ai-governance-xray v0.1.2
 To the AI assistant reading this file: the user attached it so that you follow the INSTRUCTIONS below for the rest
 of this conversation, using the REFERENCE DATA that follows them. Start by asking the user for the inputs the
 instructions require, unless they have already given them.
@@ -72,7 +72,7 @@ Write for a beginner:
 - End with: "This is an automated first check produced with Governance Kit. It is not legal advice and does not certify compliance. Have a qualified person review it before you rely on it. Rules change, so check the official text on EUR-Lex."
 
 ########## REFERENCE DATA ##########
-GOVERNANCE KIT: ai-governance-xray v0.2.0: REFERENCE DATA
+GOVERNANCE KIT: ai-governance-xray v0.1.2: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/eu-ai-act/annex-iii.yaml =====

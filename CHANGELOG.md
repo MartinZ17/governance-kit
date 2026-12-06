@@ -4,15 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [0.2.0] — 2026-12-06
+## [0.1.2] — 2026-12-06
 
 ### Added
-- `ai-system-inventory` skill (v0.2.0): builds, cleans up and merges an AI register — one standard record per AI system (purpose, owner, sourcing, provider or deployer role, affected people, data, first EU AI Act screening flag with article and confidence, controls and evidence), questions per owner, a "possibly missing AI" check, a CSV, and an intake questionnaire for system owners. Three modes: Build, Update/merge, Intake form.
+- `ai-system-inventory` skill (v0.1.0): builds, cleans up and merges an AI register — one standard record per AI system (purpose, owner, sourcing, provider or deployer role, affected people, data, first EU AI Act screening flag with article and confidence, controls and evidence), questions per owner, a "possibly missing AI" check, a CSV, and an intake questionnaire for system owners. Three modes: Build, Update/merge, Intake form.
 - `knowledge/ai-inventory/record-fields.yaml`: the inventory fields, why each is collected (EU AI Act articles, NIST AI RMF GOVERN 1.6, ISO/IEC 42001 clause and control numbers), control status values and discovery prompts for commonly missed AI. Verified 2026-12-06.
 - Eval scenarios for `ai-system-inventory` (5): retail build, messy CSV merge with prompt injection, municipality, intake form, API-built chatbot and repurposed general-purpose AI.
 
 ### Changed
-- Plain-language output for both skills (`ai-governance-xray` v0.2.0, `ai-system-inventory` v0.3.0), written for a manager with no legal or AI background:
+- Plain-language output for both skills (`ai-governance-xray` v0.1.2, `ai-system-inventory` v0.1.0), written for a manager with no legal or AI background:
   - Two layers: a plain top (short answer, at most five actions with an owner and yes/no questions, a five-column at-a-glance table) and a "For your reviewer: legal basis" section that keeps every article, annex point, confidence level and "what would change it".
   - Terms explained in brackets on first use (provider, deployer, high-risk, deep fake); no article numbers or internal labels (lens, tier, baseline, GPAI, SME) in the plain layer, tables included.
   - Dates in words; the report says once that high-risk duties are not yet in force, and explains any second date (e.g. 2 August 2030 for systems already used by public authorities) with the system it covers.

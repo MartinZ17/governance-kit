@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-system-inventory v0.3.0
+GOVERNANCE KIT: ai-system-inventory v0.1.0
 To the AI assistant reading this file: the user attached it so that you follow the INSTRUCTIONS below for the rest
 of this conversation, using the REFERENCE DATA that follows them. Start by asking the user for the inputs the
 instructions require, unless they have already given them.
@@ -67,7 +67,7 @@ Write for a beginner: everyday words and short sentences; explain a term in brac
 - End with: "This inventory was produced with Governance Kit. The risk flags are a first sort, not a legal classification, and this is not legal advice. Have a qualified person review it before you rely on it."
 
 ########## REFERENCE DATA ##########
-GOVERNANCE KIT: ai-system-inventory v0.3.0: REFERENCE DATA
+GOVERNANCE KIT: ai-system-inventory v0.1.0: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/ai-inventory/record-fields.yaml =====
