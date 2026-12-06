@@ -1,6 +1,30 @@
 # Governance Kit
 
-**Open-source AI skills for AI governance and data governance work.** Describe your situation in plain words and get a finished first deliverable — an AI Act x-ray, a classification, a policy draft — in the AI assistant you already use: Claude, ChatGPT, Microsoft Copilot or Gemini, including free plans.
+**Turn your AI assistant into an AI and data governance co-pilot.**
+
+Free and open source. Works in Claude, ChatGPT, Microsoft Copilot and Gemini — free plans included, no coding needed.
+
+## The problem
+
+AI regulation and data management have become board-level topics, but most organisations still can't answer the basic questions. Which of our AI tools fall under the EU AI Act, and are any of them high-risk? Which standards should we follow — ISO/IEC 42001, the NIST AI Risk Management Framework? Who owns our data, how good is it, and which policies do we need?
+
+Getting answers usually means working through long regulations and standards (the EU AI Act alone has 113 articles and 13 annexes), hiring a consultant, or buying an expensive governance platform. And the people who need the answers — compliance officers, data protection officers, data stewards, IT and HR managers — rarely have the time for any of that.
+
+## Who it's for
+
+- **Compliance, legal and DPO teams** who need a fast first view before deeper work
+- **AI and data governance leads** building a governance program from scratch
+- **Data owners and data stewards** who need policies, definitions and clear responsibilities
+- **IT, HR and product managers** who just bought or built an AI tool and need to know what applies
+- **Consultants and auditors** who want a consistent, cited starting point for client work
+- **Small and mid-sized organisations** without a governance budget — inside or outside the EU (the EU AI Act also covers non-EU companies whose AI is used in the EU)
+
+## What you get
+
+Describe your situation in plain words, in the AI assistant you already use. You get a structured first deliverable in minutes: every finding tied to a specific article or clause, with a confidence level, and a clear list of what to do first.
+
+**Available today:** an EU AI Act x-ray of your AI systems.
+**Coming next:** an AI system inventory, risk classification, impact assessments, AI policies, and a crosswalk to ISO/IEC 42001 and the NIST AI RMF — then data governance skills based on DAMA-DMBOK: program set-up, maturity assessment, data policies, business glossary and data contracts.
 
 > **Not legal advice.** Outputs are drafts for review by a qualified person. See [DISCLAIMER.md](DISCLAIMER.md).
 
