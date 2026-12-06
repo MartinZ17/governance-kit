@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- `ai-governance-xray` v0.1.2, after review of the Northwind (xray-001) output:
+  - Asks for headcount and turnover, and names SME or small mid-cap relief instead of assuming large-company rules.
+  - Cites Art. 3(3), not Art. 25, for in-house systems; Art. 25 is kept for third-party systems.
+  - Names the conformity route for high-risk systems the organisation provides (Art. 43).
+  - Flags related EU law by name (GDPR, Platform Work Directive, national labour law).
+  - Output is the report only, with no process narration, and the most urgent action is a self-contained sentence.
+- `knowledge/eu-ai-act/`: small mid-cap definition and relief (`scope-and-roles.yaml`), Art. 99(6a) fine caps (`penalties.yaml`), the Art. 43(2) internal-control route and related EU law (`obligations.yaml`). Verified 2026-12-06.
+- Eval xray-001: new must and must-not lines for enterprise size, conformity route, the Art. 25 citation and process narration.
+
 ## [0.1.1] — 2026-12-05
 
 ### Changed

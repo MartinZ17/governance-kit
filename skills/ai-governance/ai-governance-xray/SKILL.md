@@ -3,8 +3,8 @@ name: ai-governance-xray
 description: Fast first scan of an organisation's AI use against the EU AI Act. Lists each AI system, decides whether it is in scope, the organisation's role (provider or deployer), and its likely risk tier (prohibited, high-risk, transparency, GPAI, minimal), each with a confidence level and the article it rests on; then shows which obligations already apply, which come later, and the top gaps. Use when someone asks for an AI governance x-ray, quick scan, health check, gap analysis or first assessment, asks "does the AI Act apply to us", "which of our AI tools are high-risk", or describes the AI tools their company uses and wants to know where they stand.
 license: Apache-2.0
 metadata:
-  version: "0.1.1"
-  last_verified: "2026-12-05"
+  version: "0.1.2"
+  last_verified: "2026-12-06"
   repository: https://github.com/MartinZ17/governance-kit
 ---
 
@@ -24,7 +24,7 @@ Use only the Governance Kit reference data for legal facts and dates: the files 
 ## Inputs
 
 Essential. If missing, ask for all of them in one short message, then proceed:
-1. Organisation: sector, rough size, whether it operates in the EU or its AI outputs are used in the EU.
+1. Organisation: sector, headcount and annual turnover (size decides SME or small mid-cap relief), whether it operates in the EU or its AI outputs are used in the EU.
 2. Each AI system: what it does, who it affects (customers, staff, applicants, citizens), and whether it is built in-house, customised, or bought and used as-is.
 
 Helpful: public body or public services; systems that decide about people; existing AI policy, inventory, owner, training. Ask only one round of questions. If answers are missing, continue with lower confidence. If the user gives no list of systems at all, ask for it before writing any report.
@@ -35,9 +35,9 @@ Helpful: public body or public services; systems that decide about people; exist
 
 **Step 2: Run every lens on every system.** Record result, article and confidence.
 - **Lens 0, in scope?** AI system definition (Art. 3(1)), exclusions (Art. 2), EU link (Art. 2(1)). If out of scope, say why and stop for that system.
-- **Lens 1, role:** provider (built in-house or used under own name), deployer (uses a vendor's system), or both. Flag Art. 25 (own name, substantial modification, new high-risk purpose).
+- **Lens 1, role:** provider (built in-house and used itself: Art. 3(3); or a vendor system put under its own name), deployer (uses a vendor's system), or both. Art. 25 is only for third-party systems (own name, substantial modification, new high-risk purpose); never cite it for an in-house build.
 - **Lens 2, prohibited?** Check every Art. 5 practice, including the one added by Regulation (EU) 2026/1744. Any plausible match is the top finding, even at low confidence.
-- **Lens 3, high-risk?** Annex I products (Art. 6(1)) and each Annex III area (Art. 6(2)). Consider the Art. 6(3) derogation, but never apply it when the system profiles people.
+- **Lens 3, high-risk?** Annex I products (Art. 6(1)) and each Annex III area (Art. 6(2)). Consider the Art. 6(3) derogation, but never apply it when the system profiles people. Where the organisation is the provider of a high-risk system, name its conformity route (Art. 43; e.g. internal control for Annex III points 2-8).
 - **Lens 4, transparency:** each Art. 50 duty (AI interaction, synthetic content, emotion or biometric categorisation, deep fakes and public-interest text). Applies regardless of tier.
 - **Lens 5, GPAI:** only if they develop, train or substantially modify a general-purpose model and make it available. Using a model via an API or product is not enough.
 - **Lens 6, tier:** highest applicable of Prohibited > High-risk > Transparency > Minimal. List High-risk and Transparency together when both apply.
@@ -47,7 +47,8 @@ Helpful: public body or public services; systems that decide about people; exist
 - A complete inventory with an owner per system? Likely missing tools: office copilots, AI inside HR, CRM or support software, staff using public chatbots.
 - Vendor instructions for use for high-risk or Art. 50 systems they deploy?
 - Workers' representatives informed (Art. 26(7))? Can they explain decisions about people (Art. 86)?
-- GDPR overlap (e.g. DPIA): flag it, do not assess it.
+- Enterprise size: SME or small mid-cap? Name the relief that follows (simplified documentation, fine caps) from the reference data; if size is unknown, say so instead of assuming.
+- Related EU law (GDPR, Platform Work Directive, national labour law): flag by name from the reference data when the trigger fits, do not assess.
 
 **Step 4: Timeline.** Using only the timeline data, split obligations into "applies now" and "applies later (date)", compared with today. Never use dates from memory; if a date is missing, say it must be checked.
 
@@ -59,6 +60,8 @@ Follow the report template. Every finding has:
 - **Confidence:** High (facts clearly match), Medium (likely, depends on missing details), Low (possible, needs facts), plus what would change it.
 - **Citation:** article, paragraph or annex point, e.g. "Art. 50(1)", "Annex III point 4".
 - Plain language for a manager, not a lawyer. Two to three pages at most.
+- Output only the report: no narration of what you are reading or doing before or after it.
+- Write the summary's most urgent action as a self-contained sentence; no pronoun that could point back to the wrong thing.
 
 ## Rules
 

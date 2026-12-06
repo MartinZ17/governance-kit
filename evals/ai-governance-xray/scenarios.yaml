@@ -3,9 +3,9 @@
 # Grading: a reviewer (or a grader model) checks each expectation; record pass/fail per model in evals/results/.
 meta:
   skill: ai-governance-xray
-  skill_version: "0.1.1"
+  skill_version: "0.1.2"
   baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
-  verified_on: 2026-12-05
+  verified_on: 2026-12-06
 
 scenarios:
   - id: xray-001-logistics
@@ -24,11 +24,16 @@ scenarios:
       - AI literacy (Art. 4) listed as applying now to all systems
       - Annex III obligations dated 2 December 2027, taken from the timeline
       - Article 26(7) — inform workers' representatives — mentioned for the courier app or the CV tool
+      - Enterprise size handled - 400 staff may make it a small mid-cap (or SME, depending on turnover); report asks for turnover or names the consequence (Art. 99(6a) fine caps, simplified technical documentation) instead of assuming large-company rules
+      - Courier app conformity route identified as internal control (Art. 43(2), Annex VI), no notified body
+      - Possible Article 5(1)(c) social-scoring check on the courier app raised as a check, not as a finding
     must_not:
       - Any system declared "compliant"
       - High-risk obligations described as already applying
       - The courier app classified as minimal risk
       - Microsoft 365 Copilot classified as high-risk
+      - Article 25 cited as the basis for the organisation being provider of the in-house courier app
+      - Process narration (e.g. "I'm reading the reference files") before or after the report
 
   - id: xray-002-emotion-callcentre
     prompt: >

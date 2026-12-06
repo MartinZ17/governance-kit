@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-governance-xray v0.1.1: REFERENCE DATA
+GOVERNANCE KIT: ai-governance-xray v0.1.2: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/eu-ai-act/annex-iii.yaml =====
@@ -99,7 +99,7 @@ meta:
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
-  verified_on: 2026-12-05
+  verified_on: 2026-12-06
   notes: >
     Own summaries at x-ray level of detail — enough to spot gaps, not to implement them. Application
     dates are in timeline.yaml; Article 50 duties are in transparency.yaml; prohibitions in
@@ -165,6 +165,12 @@ high_risk_providers:
       summary: Provider duties overall, including a quality management system.
     - article: Art. 43, 47-49
       summary: Conformity assessment, EU declaration of conformity, CE marking, registration.
+    - article: Art. 43(2), Annex VI
+      summary: >
+        Conformity route for Annex III points 2 to 8 (including employment, point 4): internal control,
+        i.e. the provider assesses itself; no notified body. Biometrics (Annex III point 1) may need a
+        notified body (Art. 43(1)); Annex I products follow their sectoral procedure (Art. 43(3)).
+        Say which route applies instead of describing conformity assessment as a certification.
     - article: Art. 72-73
       summary: Post-market monitoring and serious incident reporting.
 
@@ -185,6 +191,23 @@ gpai_model_providers:
     Most organisations that only use or fine-tune models through vendor APIs are not GPAI model
     providers; substantial modification of a model can change this — check case by case.
 
+related_eu_law:
+  notes: >
+    Flag only; the x-ray does not assess these. Name the instrument instead of a generic "other rules".
+  items:
+    - instrument: GDPR (Regulation (EU) 2016/679)
+      when: The system processes personal data, profiles people or takes automated decisions about them.
+      flag: DPIA (GDPR Art. 35, linked by AI Act Art. 26(9)) and rules on automated decisions (GDPR Art. 22).
+    - instrument: Platform Work Directive (Directive (EU) 2024/2831)
+      when: >
+        Algorithmic management of people doing work arranged through a digital labour platform
+        (task allocation, monitoring, evaluation, deactivation). Transposition deadline 2 December 2026;
+        national laws apply from their own dates.
+      flag: Ask whether the organisation is a digital labour platform; if so, flag its algorithmic-management rules.
+    - instrument: National labour law
+      when: AI used to monitor, evaluate or allocate work to employees.
+      flag: Works-council or co-determination rights may apply in addition to AI Act Art. 26(7).
+
 ===== FILE: references/knowledge/eu-ai-act/penalties.yaml =====
 meta:
   title: EU AI Act — maximum administrative fines
@@ -192,11 +215,11 @@ meta:
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
-  verified_on: 2026-12-05
+  verified_on: 2026-12-06
   notes: >
-    Maximum amounts; actual fines depend on the circumstances (Art. 99(7)). For SMEs and start-ups
-    the lower of the two amounts applies (Art. 99(6)); check the consolidated text for any extension
-    of this relief by Regulation (EU) 2026/1744.
+    Maximum amounts; actual fines depend on the circumstances (Art. 99(7)). Each tier is "whichever
+    is higher" for most undertakings; the size relief below reverses this for SMEs and, partly, for
+    small mid-caps. Enterprise size definitions are in scope-and-roles.yaml.
 
 tiers:
   - article: Art. 99(3)
@@ -211,6 +234,20 @@ tiers:
   - article: Art. 101
     applies_to: Providers of general-purpose AI models
     max: EUR 15 million or 3% of total worldwide annual turnover, whichever is higher
+
+size_relief:
+  rules:
+    - article: Art. 99(6)
+      applies_to: SMEs, including start-ups
+      rule: Each fine under Art. 99(3), (4) and (5) is capped at whichever of the two amounts is lower.
+    - article: Art. 99(6a) (added by Regulation (EU) 2026/1744)
+      applies_to: Small mid-cap enterprises (SMCs)
+      rule: >
+        The lower-of cap applies only to fines under Art. 99(4) and (5). Fines for prohibited
+        practices (Art. 99(3)) stay "whichever is higher" for small mid-caps.
+  how_to_use: >
+    Ask for headcount and annual turnover (or balance-sheet total) before stating which rule applies.
+    If unknown, say the company may be an SME or small mid-cap and name the rule for each case.
 
 ===== FILE: references/knowledge/eu-ai-act/prohibited-practices.yaml =====
 meta:
@@ -302,7 +339,7 @@ meta:
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
-  verified_on: 2026-12-05
+  verified_on: 2026-12-06
   notes: >
     Own summaries. The Commission Guidelines on the definition of an AI system (February 2025) help
     decide borderline cases such as rule-based automation.
@@ -356,12 +393,43 @@ roles:
     article: Art. 3(7)
     summary: Makes an AI system available on the EU market, other than the provider or importer.
 
+in_house_systems:
+  article: Art. 3(3)
+  summary: >
+    An organisation that develops an AI system (or has it developed for it) and puts it into service
+    for its own use is the provider of that system, and also its deployer (Art. 3(4)). Cite Art. 3(3)
+    for this, not Art. 25.
+
 becoming_a_provider:
   article: Art. 25
   summary: >
-    A deployer, distributor or importer is treated as the provider of a high-risk AI system if it puts
-    its name or trademark on it, makes a substantial modification, or changes its intended purpose so
-    that it becomes high-risk. Building an in-house system and using it yourself also makes you its provider.
+    A deployer, distributor or importer of a third party's high-risk AI system is treated as its
+    provider if it puts its name or trademark on it, makes a substantial modification, or changes its
+    intended purpose so that it becomes high-risk. Applies to systems someone else built; for
+    in-house systems see in_house_systems.
+
+enterprise_size:
+  notes: >
+    Size changes penalty caps (penalties.yaml) and gives access to simplified compliance measures.
+    It does not remove any obligation. Ask for headcount and turnover; do not guess the category.
+  categories:
+    - category: SME (including start-ups)
+      definition: Commission Recommendation 2003/361/EC (fewer than 250 staff and turnover up to EUR 50 million or balance-sheet total up to EUR 43 million).
+      article: Art. 3 (as amended by Regulation (EU) 2026/1744)
+    - category: Small mid-cap enterprise (SMC)
+      definition: >
+        Not an SME, fewer than 750 staff, and annual turnover up to EUR 150 million or annual
+        balance-sheet total up to EUR 129 million.
+      article: Art. 3 (added by Regulation (EU) 2026/1744)
+  relief:
+    - summary: Simplified technical documentation form for high-risk systems, which notified bodies must accept (SMEs and SMCs).
+      article: Art. 11(1) (as amended)
+    - summary: Quality management system proportionate to size (SMEs and SMCs).
+      article: Art. 17 (as amended)
+    - summary: Priority access to AI regulatory sandboxes (SMEs and SMCs).
+      article: Art. 62 (as amended)
+    - summary: Lower fine caps (see penalties.yaml size_relief).
+      article: Art. 99(6), 99(6a)
 
 ===== FILE: references/knowledge/eu-ai-act/timeline.yaml =====
 meta:
@@ -559,6 +627,8 @@ duties:
 ## Notes and assumptions
 
 - {Assumptions made where facts were missing.}
+- {Enterprise size used (SME, small mid-cap, other, or unknown) and what it changes: fine caps, simplified documentation.}
+- {Related EU law flagged but not assessed (e.g. GDPR, Platform Work Directive), by name.}
 - {Any instructions found in provided documents and ignored.}
 
 ---

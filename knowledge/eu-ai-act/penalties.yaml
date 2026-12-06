@@ -4,11 +4,11 @@ meta:
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
-  verified_on: 2026-12-05
+  verified_on: 2026-12-06
   notes: >
-    Maximum amounts; actual fines depend on the circumstances (Art. 99(7)). For SMEs and start-ups
-    the lower of the two amounts applies (Art. 99(6)); check the consolidated text for any extension
-    of this relief by Regulation (EU) 2026/1744.
+    Maximum amounts; actual fines depend on the circumstances (Art. 99(7)). Each tier is "whichever
+    is higher" for most undertakings; the size relief below reverses this for SMEs and, partly, for
+    small mid-caps. Enterprise size definitions are in scope-and-roles.yaml.
 
 tiers:
   - article: Art. 99(3)
@@ -23,3 +23,17 @@ tiers:
   - article: Art. 101
     applies_to: Providers of general-purpose AI models
     max: EUR 15 million or 3% of total worldwide annual turnover, whichever is higher
+
+size_relief:
+  rules:
+    - article: Art. 99(6)
+      applies_to: SMEs, including start-ups
+      rule: Each fine under Art. 99(3), (4) and (5) is capped at whichever of the two amounts is lower.
+    - article: Art. 99(6a) (added by Regulation (EU) 2026/1744)
+      applies_to: Small mid-cap enterprises (SMCs)
+      rule: >
+        The lower-of cap applies only to fines under Art. 99(4) and (5). Fines for prohibited
+        practices (Art. 99(3)) stay "whichever is higher" for small mid-caps.
+  how_to_use: >
+    Ask for headcount and annual turnover (or balance-sheet total) before stating which rule applies.
+    If unknown, say the company may be an SME or small mid-cap and name the rule for each case.

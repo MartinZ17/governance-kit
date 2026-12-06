@@ -4,7 +4,7 @@ meta:
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
-  verified_on: 2026-12-05
+  verified_on: 2026-12-06
   notes: >
     Own summaries at x-ray level of detail — enough to spot gaps, not to implement them. Application
     dates are in timeline.yaml; Article 50 duties are in transparency.yaml; prohibitions in
@@ -70,6 +70,12 @@ high_risk_providers:
       summary: Provider duties overall, including a quality management system.
     - article: Art. 43, 47-49
       summary: Conformity assessment, EU declaration of conformity, CE marking, registration.
+    - article: Art. 43(2), Annex VI
+      summary: >
+        Conformity route for Annex III points 2 to 8 (including employment, point 4): internal control,
+        i.e. the provider assesses itself; no notified body. Biometrics (Annex III point 1) may need a
+        notified body (Art. 43(1)); Annex I products follow their sectoral procedure (Art. 43(3)).
+        Say which route applies instead of describing conformity assessment as a certification.
     - article: Art. 72-73
       summary: Post-market monitoring and serious incident reporting.
 
@@ -89,3 +95,20 @@ gpai_model_providers:
   note: >
     Most organisations that only use or fine-tune models through vendor APIs are not GPAI model
     providers; substantial modification of a model can change this — check case by case.
+
+related_eu_law:
+  notes: >
+    Flag only; the x-ray does not assess these. Name the instrument instead of a generic "other rules".
+  items:
+    - instrument: GDPR (Regulation (EU) 2016/679)
+      when: The system processes personal data, profiles people or takes automated decisions about them.
+      flag: DPIA (GDPR Art. 35, linked by AI Act Art. 26(9)) and rules on automated decisions (GDPR Art. 22).
+    - instrument: Platform Work Directive (Directive (EU) 2024/2831)
+      when: >
+        Algorithmic management of people doing work arranged through a digital labour platform
+        (task allocation, monitoring, evaluation, deactivation). Transposition deadline 2 December 2026;
+        national laws apply from their own dates.
+      flag: Ask whether the organisation is a digital labour platform; if so, flag its algorithmic-management rules.
+    - instrument: National labour law
+      when: AI used to monitor, evaluate or allocate work to employees.
+      flag: Works-council or co-determination rights may apply in addition to AI Act Art. 26(7).
