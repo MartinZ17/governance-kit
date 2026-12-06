@@ -81,7 +81,8 @@ meta:
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
   verified_on: 2026-12-05
   notes: >
-    Own summaries of the eight Annex III areas. Each area lists specific use cases; a system is
+    Own summaries of the eight Annex III areas. Letters (a), (b)... follow the lettered points of
+    Annex III so findings can cite e.g. "Annex III point 4(a)". Each area lists specific use cases; a system is
     high-risk only if it falls within one of them (and the Art. 6(3) derogation does not apply).
     Application dates: see timeline.yaml.
 
@@ -112,9 +113,9 @@ areas:
   - point: 1
     area: Biometrics
     use_cases:
-      - Remote biometric identification (not mere verification of identity)
-      - Biometric categorisation by sensitive or protected attributes
-      - Emotion recognition
+      - (a) Remote biometric identification (not mere verification of identity)
+      - (b) Biometric categorisation by sensitive or protected attributes
+      - (c) Emotion recognition
     note: Some biometric uses are prohibited outright — check Article 5 first.
 
   - point: 2
@@ -128,24 +129,24 @@ areas:
   - point: 3
     area: Education and vocational training
     use_cases:
-      - Determining access or admission
-      - Evaluating learning outcomes
-      - Assessing the appropriate level of education
-      - Monitoring prohibited behaviour during tests
+      - (a) Determining access or admission
+      - (b) Evaluating learning outcomes
+      - (c) Assessing the appropriate level of education
+      - (d) Monitoring prohibited behaviour during tests
 
   - point: 4
     area: Employment, workers' management and access to self-employment
     use_cases:
-      - Recruitment or selection — targeted job adverts, filtering applications, evaluating candidates
-      - Decisions on terms of work, promotion or termination; task allocation based on behaviour or personal traits; monitoring and evaluating performance and behaviour
+      - (a) Recruitment or selection — targeted job adverts, filtering applications, evaluating candidates
+      - (b) Decisions on terms of work, promotion or termination; task allocation based on behaviour or personal traits; monitoring and evaluating performance and behaviour
 
   - point: 5
     area: Access to essential private and public services and benefits
     use_cases:
-      - Public authorities evaluating eligibility for public assistance benefits and services
-      - Creditworthiness assessment or credit scoring of natural persons (fraud detection excluded)
-      - Risk assessment and pricing for natural persons in life and health insurance
-      - Evaluating and classifying emergency calls, dispatching emergency services, emergency patient triage
+      - (a) Public authorities evaluating eligibility for public assistance benefits and services
+      - (b) Creditworthiness assessment or credit scoring of natural persons (fraud detection excluded)
+      - (c) Risk assessment and pricing for natural persons in life and health insurance
+      - (d) Evaluating and classifying emergency calls, dispatching emergency services, emergency patient triage
 
   - point: 6
     area: Law enforcement
@@ -160,8 +161,8 @@ areas:
   - point: 8
     area: Administration of justice and democratic processes
     use_cases:
-      - Assisting judicial authorities in researching, interpreting and applying facts and law
-      - Influencing the outcome of elections or referendums or voting behaviour (excluding tools to organise or optimise campaigns logistically)
+      - (a) Assisting judicial authorities in researching, interpreting and applying facts and law
+      - (b) Influencing the outcome of elections or referendums or voting behaviour (excluding tools to organise or optimise campaigns logistically)
 
 ===== FILE: references/knowledge/eu-ai-act/obligations.yaml =====
 meta:
@@ -202,7 +203,9 @@ high_risk_deployers:
     - article: Art. 26(7)
       summary: Employers must inform workers' representatives and affected workers before putting a high-risk system into use at the workplace.
     - article: Art. 26(8)
-      summary: Public authority deployers must register their use in the EU database.
+      summary: >
+        Public authority deployers must register their use in the EU database (Art. 49(3)). Exception:
+        systems in Annex III point 2 (critical infrastructure) are registered at national level (Art. 49(5)).
     - article: Art. 26(9)
       summary: Use the provider's information to carry out a GDPR data protection impact assessment where required.
     - article: Art. 26(11)
@@ -211,7 +214,8 @@ high_risk_deployers:
       summary: >
         Fundamental rights impact assessment (FRIA) before first use, required for deployers that are
         public bodies or private entities providing public services, and for deployers using systems for
-        credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)).
+        credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)). Systems in
+        Annex III point 2 (critical infrastructure) are excluded from the FRIA (Art. 27(1)).
     - article: Art. 86
       summary: People affected by a decision based on a high-risk system have a right to a clear explanation of the system's role.
 

@@ -4,7 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `ai-system-inventory` skill (v0.2.0): builds, cleans up and merges an AI register — one standard record per AI system (purpose, owner, sourcing, provider or deployer role, affected people, data, first EU AI Act screening flag with article and confidence, controls and evidence), questions per owner, a "possibly missing AI" check, a CSV, and an intake questionnaire for system owners. Three modes: Build, Update/merge, Intake form.
+- `knowledge/ai-inventory/record-fields.yaml`: the inventory fields, why each is collected (EU AI Act articles, NIST AI RMF GOVERN 1.6, ISO/IEC 42001 clause and control numbers), control status values and discovery prompts for commonly missed AI. Verified 2026-12-06.
+- Eval scenarios for `ai-system-inventory` (5): retail build, messy CSV merge with prompt injection, municipality, intake form, API-built chatbot and repurposed general-purpose AI.
+
 ### Changed
+- `knowledge/eu-ai-act/annex-iii.yaml`: use cases carry their Annex III letters, so findings can cite e.g. "Annex III point 4(a)".
+- `knowledge/eu-ai-act/obligations.yaml`: Annex III point 2 (critical infrastructure) is excluded from the FRIA (Art. 27(1)) and registered at national level (Art. 49(5)); Art. 49(3) cited for public-authority registration.
 - `ai-governance-xray` v0.1.2, after review of the Northwind (xray-001) output:
   - Asks for headcount and turnover, and names SME or small mid-cap relief instead of assuming large-company rules.
   - Cites Art. 3(3), not Art. 25, for in-house systems; Art. 25 is kept for third-party systems.

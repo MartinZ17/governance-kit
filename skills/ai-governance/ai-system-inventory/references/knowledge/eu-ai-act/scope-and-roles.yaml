@@ -1,0 +1,97 @@
+meta:
+  title: EU AI Act — scope, AI system definition and operator roles
+  baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
+  source:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+  verified_on: 2026-12-06
+  notes: >
+    Own summaries. The Commission Guidelines on the definition of an AI system (February 2025) help
+    decide borderline cases such as rule-based automation.
+
+ai_system_definition:
+  article: Art. 3(1)
+  summary: >
+    A machine-based system designed to operate with varying levels of autonomy, that may adapt after
+    deployment, and that infers from the input it receives how to generate outputs such as predictions,
+    content, recommendations or decisions that can influence physical or virtual environments.
+  practical_test: >
+    Does it infer outputs (machine learning, logic- or knowledge-based inference) rather than only
+    execute rules written entirely by people? Simple deterministic automation, basic statistics and
+    spreadsheets are usually outside the definition.
+
+territorial_scope:
+  article: Art. 2(1)
+  applies_to:
+    - Providers placing AI systems or GPAI models on the EU market or putting them into service in the EU, wherever they are established
+    - Deployers established or located in the EU
+    - Providers and deployers outside the EU where the output of the AI system is used in the EU
+    - Importers, distributors, product manufacturers and authorised representatives
+
+exclusions:
+  - article: Art. 2(3)
+    summary: Systems used exclusively for military, defence or national security purposes.
+  - article: Art. 2(6)
+    summary: Systems developed and put into service solely for scientific research and development.
+  - article: Art. 2(8)
+    summary: Research, testing and development before placing on the market (real-world testing is not excluded).
+  - article: Art. 2(10)
+    summary: Purely personal, non-professional use by natural persons.
+  - article: Art. 2(12)
+    summary: Systems released under free and open-source licences, unless they are high-risk, prohibited, or covered by Article 50.
+
+roles:
+  - role: provider
+    article: Art. 3(3)
+    summary: >
+      Develops an AI system or GPAI model (or has it developed) and places it on the market or puts it
+      into service under its own name or trademark, whether for payment or free of charge.
+    typical: ["software vendors", "companies building in-house AI and using it under their own name"]
+  - role: deployer
+    article: Art. 3(4)
+    summary: Uses an AI system under its authority, except for personal non-professional activity.
+    typical: ["companies using vendor AI tools", "public bodies using AI in services"]
+  - role: importer
+    article: Art. 3(6)
+    summary: EU-established entity placing on the EU market an AI system bearing the name of a non-EU entity.
+  - role: distributor
+    article: Art. 3(7)
+    summary: Makes an AI system available on the EU market, other than the provider or importer.
+
+in_house_systems:
+  article: Art. 3(3)
+  summary: >
+    An organisation that develops an AI system (or has it developed for it) and puts it into service
+    for its own use is the provider of that system, and also its deployer (Art. 3(4)). Cite Art. 3(3)
+    for this, not Art. 25.
+
+becoming_a_provider:
+  article: Art. 25
+  summary: >
+    A deployer, distributor or importer of a third party's high-risk AI system is treated as its
+    provider if it puts its name or trademark on it, makes a substantial modification, or changes its
+    intended purpose so that it becomes high-risk. Applies to systems someone else built; for
+    in-house systems see in_house_systems.
+
+enterprise_size:
+  notes: >
+    Size changes penalty caps (penalties.yaml) and gives access to simplified compliance measures.
+    It does not remove any obligation. Ask for headcount and turnover; do not guess the category.
+  categories:
+    - category: SME (including start-ups)
+      definition: Commission Recommendation 2003/361/EC (fewer than 250 staff and turnover up to EUR 50 million or balance-sheet total up to EUR 43 million).
+      article: Art. 3 (as amended by Regulation (EU) 2026/1744)
+    - category: Small mid-cap enterprise (SMC)
+      definition: >
+        Not an SME, fewer than 750 staff, and annual turnover up to EUR 150 million or annual
+        balance-sheet total up to EUR 129 million.
+      article: Art. 3 (added by Regulation (EU) 2026/1744)
+  relief:
+    - summary: Simplified technical documentation form for high-risk systems, which notified bodies must accept (SMEs and SMCs).
+      article: Art. 11(1) (as amended)
+    - summary: Quality management system proportionate to size (SMEs and SMCs).
+      article: Art. 17 (as amended)
+    - summary: Priority access to AI regulatory sandboxes (SMEs and SMCs).
+      article: Art. 62 (as amended)
+    - summary: Lower fine caps (see penalties.yaml size_relief).
+      article: Art. 99(6), 99(6a)
