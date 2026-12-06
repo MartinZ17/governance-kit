@@ -61,7 +61,7 @@ You need to attach the file again in each new chat. For a reusable setup, use on
 
 1. In Claude, open **Settings → Capabilities** and turn on **Artifacts** and **Create and edit files** (skills need both).
 2. Open **Plugins → Skills**, click **Add → Upload plugin**, and upload **`ai-governance-xray.zip`**.
-3. In any chat, ask for it: *"Run an AI governance x-ray. We are…"* — Claude loads the skill automatically.
+3. In any chat, ask for it: *"Run an AI governance x-ray. We are…"* — Claude loads the skill automatically. Or type /ai-governance-xray.
 
 ### Gemini (free) — as a Gem
 
