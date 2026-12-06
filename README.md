@@ -8,7 +8,7 @@ Free and open source. Works in Claude, ChatGPT, Microsoft Copilot and Gemini —
 
 AI regulation and data management have become board-level topics, but most organisations still can't answer the basic questions. Which of our AI tools fall under the EU AI Act, and are any of them high-risk? Which standards should we follow — ISO/IEC 42001, the NIST AI Risk Management Framework? Who owns our data, how good is it, and which policies do we need?
 
-Getting answers usually means working through long regulations and standards (the EU AI Act alone has 113 articles and 13 annexes), hiring a consultant, or buying an expensive governance platform. And the people who need the answers — compliance officers, data protection officers, data stewards, IT and HR managers — rarely have the time for any of that.
+Getting answers usually means working through long regulations and standards (the EU AI Act alone has 113 articles and 13 annexes), buying an expensive governance platform, or starting from a blank page. And the people who need the answers — compliance officers, data protection officers, data stewards, IT and HR managers — rarely have the time for any of that.
 
 ## Who it's for
 
@@ -17,6 +17,7 @@ Getting answers usually means working through long regulations and standards (th
 - **Data owners and data stewards** who need policies, definitions and clear responsibilities
 - **IT, HR and product managers** who just bought or built an AI tool and need to know what applies
 - **Consultants and auditors** who want a consistent, cited starting point for client work
+- **People learning AI and data governance**, who want an assistant that guides them through the process step by step and explains the reasoning, with the relevant article cited at each step
 - **Small and mid-sized organisations** without a governance budget — inside or outside the EU (the EU AI Act also covers non-EU companies whose AI is used in the EU)
 
 ## What you get
@@ -126,3 +127,7 @@ Contributions are welcome — corrections, eval scenarios, new skills. Read [CON
 ## License
 
 [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+
+## Need help?
+
+I can help you apply AI and data governance in practice. Email me: martinzdravkov17@gmail.com
