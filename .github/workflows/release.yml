@@ -28,7 +28,7 @@ jobs:
             **Not legal advice.** Outputs are drafts for review by a qualified person.
 
             ### Which file do I need?
-            - **`<skill>.zip`** — upload as a skill in Claude (Customize > Skills), ChatGPT workspaces with skills, or any Agent Skills tool.
+            - **`<skill>.zip`** — upload as a skill in Claude (Plugins > Skills > Add > Upload plugin), ChatGPT workspaces with skills, or any Agent Skills tool.
             - **`<skill>-chat-pack.zip`** — for any AI chat on any plan (ChatGPT, Gemini, Copilot, Claude): unzip and upload `all-in-one.txt` into a new chat, or paste `instructions.md` into an agent/Gem and upload `knowledge.txt`.
 
             Step-by-step guides: see the README.
