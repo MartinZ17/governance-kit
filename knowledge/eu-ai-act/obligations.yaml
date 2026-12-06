@@ -36,7 +36,9 @@ high_risk_deployers:
     - article: Art. 26(7)
       summary: Employers must inform workers' representatives and affected workers before putting a high-risk system into use at the workplace.
     - article: Art. 26(8)
-      summary: Public authority deployers must register their use in the EU database.
+      summary: >
+        Public authority deployers must register their use in the EU database (Art. 49(3)). Exception:
+        systems in Annex III point 2 (critical infrastructure) are registered at national level (Art. 49(5)).
     - article: Art. 26(9)
       summary: Use the provider's information to carry out a GDPR data protection impact assessment where required.
     - article: Art. 26(11)
@@ -45,7 +47,8 @@ high_risk_deployers:
       summary: >
         Fundamental rights impact assessment (FRIA) before first use, required for deployers that are
         public bodies or private entities providing public services, and for deployers using systems for
-        credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)).
+        credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)). Systems in
+        Annex III point 2 (critical infrastructure) are excluded from the FRIA (Art. 27(1)).
     - article: Art. 86
       summary: People affected by a decision based on a high-risk system have a right to a clear explanation of the system's role.
 

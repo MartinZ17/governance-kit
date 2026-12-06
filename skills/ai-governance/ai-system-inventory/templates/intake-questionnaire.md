@@ -1,0 +1,42 @@
+# AI system intake questionnaire — {Organisation}
+
+**For:** {department heads / system owners} · **Return by:** {date} · **Contact:** {inventory owner}
+
+We are building a register of every AI system we build, buy or use, as recommended by NIST AI RMF (GOVERN 1.6), needed to set the scope of an AI management system (ISO/IEC 42001 clause 4.3), and the basis for knowing which EU AI Act duties apply to us. Fill in one form per tool and per purpose. "Don't know" is a fine answer.
+
+**What counts as AI:** software that learns from data or infers its outputs — predictions, scores, rankings, recommendations, generated text, images or audio — rather than only following rules people wrote (Art. 3(1)). If unsure, include it; we will sort it out.
+
+**Don't forget:** AI features inside software you already use (CRM, HR, helpdesk, ERP, security), office assistants and meeting transcription, public AI tools staff use on their own, pilots, and tools being bought.
+
+## 1. The system
+1. Name of the tool (and the vendor, if bought).
+2. What do you use it for? One or two sentences.
+3. Status: idea / being bought / pilot / in use / stopped.
+4. Who is the accountable owner (role)? Who is the technical or vendor contact?
+
+## 2. How you got it
+5. Built in-house / bought and configured or trained on our data / bought and used as-is / a feature inside other software / a public tool staff use on their own.
+6. Is it offered under our name to customers or others outside the organisation?
+
+## 3. Who it touches
+7. Who uses it, and roughly how many people?
+8. Who is affected by its outputs: customers, employees, job applicants, students, citizens, children or other vulnerable people?
+9. Does it help decide something about a person (hiring, pay, tasks, access to a service, price, credit, benefits)? If yes: does a person review each result, or does it act automatically?
+10. Do people interacting with it know it is AI? Does it create images, audio, video or text that is published?
+
+## 4. Data
+11. What data goes in, and from where?
+12. Does it use personal data? Health, biometric or other sensitive data?
+13. What comes out: a score, ranking, classification, recommendation, generated content or a decision?
+
+## 5. Controls already in place
+14. Who can check, override or stop it?
+15. Do we have the vendor's documentation or instructions for use?
+16. Are logs kept? For how long?
+17. Have users been trained on it?
+18. Has a DPIA, risk assessment or vendor review been done?
+19. If it is used on staff: have workers' representatives been informed?
+
+---
+
+*Produced with Governance Kit (ai-system-inventory). Not legal advice.*
