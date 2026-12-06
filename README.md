@@ -1,6 +1,6 @@
 # Governance Kit
 
-**Turn your AI assistant into an AI and data governance co-pilot.**
+**Turn your AI assistant into an AI Governance and Data Governance co-pilot.**
 
 Free and open source. Works in Claude, ChatGPT, Microsoft Copilot and Gemini — free plans included, no coding needed.
 
