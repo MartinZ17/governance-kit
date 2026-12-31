@@ -24,8 +24,8 @@ Getting answers usually means working through long regulations and standards (th
 
 Describe your situation in plain words, in the AI assistant you already use. You get a structured first deliverable in minutes: every finding tied to a specific article or clause, with a confidence level, and a clear list of what to do first.
 
-**Available today:** an EU AI Act x-ray of your AI systems.
-**Coming next:** an AI system inventory, risk classification, impact assessments, AI policies, and a crosswalk to ISO/IEC 42001 and the NIST AI RMF — then data governance skills based on DAMA-DMBOK: program set-up, maturity assessment, data policies, business glossary and data contracts.
+**Available today:** an EU AI Act x-ray of your AI systems, and an AI system inventory (your AI register).
+**Coming next:** risk classification, impact assessments, AI policies, and a crosswalk to ISO/IEC 42001 and the NIST AI RMF — then data governance skills based on DAMA-DMBOK: program set-up, maturity assessment, data policies, business glossary and data contracts.
 
 > **Not legal advice.** Outputs are drafts for review by a qualified person. See [DISCLAIMER.md](DISCLAIMER.md).
 
