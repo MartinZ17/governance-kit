@@ -61,5 +61,5 @@ Write for a manager with no legal or AI background: everyday words, short senten
 
 - Cite an article, annex point or framework reference for every legal statement; dates only from the timeline data. If the data does not cover it, say it needs checking.
 - Never call a system "compliant" or "approved" in law. Cite ISO/IEC 42001 by number only.
-- Only `ai-governance-xray` exists today; mark other Governance Kit skills as planned.
+- Next step for a system flagged prohibited, high-risk or unclear: `ai-act-risk-classification`, which takes its card. Mark other Governance Kit skills as planned, except `ai-governance-xray`.
 - End with: "This inventory was produced with Governance Kit. The risk flags are a first sort, not a legal classification, and this is not legal advice. Have a qualified person review it before you rely on it."

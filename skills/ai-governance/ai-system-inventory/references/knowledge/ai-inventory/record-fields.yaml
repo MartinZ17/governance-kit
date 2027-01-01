@@ -49,8 +49,8 @@ framework_basis:
     ref: Art. 6(4)
     summary: >
       A provider that concludes an Annex III system is not high-risk under Art. 6(3) must document that
-      assessment before placing it on the market or putting it into service. Registration rules for these
-      systems were changed by Regulation (EU) 2026/1744 — needs checking before stating them.
+      assessment before placing it on the market or putting it into service, and register the system
+      (Art. 49(2)).
 
 control_status_values:
   Recorded: The user said it exists.
@@ -289,7 +289,7 @@ fields:
       Screening tier — Prohibited (possible) / High-risk (likely) / Transparency / Minimal / Not an AI
       system / Unclear. When High-risk and Transparency both apply, record both.
     essential: true
-    why: Sorts the follow-up work. Confirm with ai-act-risk-classification (planned skill) or a qualified reviewer.
+    why: Sorts the follow-up work. Confirm with the ai-act-risk-classification skill and a qualified reviewer.
   - id: confidence
     group: Screening
     label: Confidence in the screening tier — High / Medium / Low — and the fact that would change it

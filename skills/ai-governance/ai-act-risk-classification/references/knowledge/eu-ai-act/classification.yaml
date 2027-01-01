@@ -1,0 +1,134 @@
+meta:
+  title: EU AI Act — how to classify one AI system, step by step
+  baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
+  source:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+    - https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6
+  verified_on: 2027-01-01
+  notes: >
+    Own summaries. Annex III use cases are in annex-iii.yaml, Art. 5 in prohibited-practices.yaml, Art. 50
+    in transparency.yaml, duties in obligations.yaml, dates in timeline.yaml. Regulation (EU) 2026/1744
+    did not change the Annex III use cases.
+
+guidance_status:
+  document: Draft Commission guidelines on the classification of high-risk AI systems (Art. 6(5))
+  status: >
+    Draft of 19 May 2026; consultation closed 23 July 2026. No final version found by 9 December 2026.
+    Check whether it has been adopted since.
+  how_to_use: Not binding. Anything marked "draft guidelines" below is orientation, never the legal basis.
+
+# The eight tests, in order. Every test gets a result, the fact it rests on, an article and a confidence.
+tests:
+  - {id: 1, name: In scope, question: "Is it an AI system, and does the Act apply?", articles: [Art. 3(1), Art. 2], stop_if: "Not an AI system or excluded: say why; result is Out of scope."}
+  - {id: 2, name: Role, question: "Provider, deployer or both, for this use?", articles: [Art. 3(3), Art. 3(4), Art. 25(1)]}
+  - {id: 3, name: Prohibited practice, question: "Does a stated fact match a practice in Art. 5?", articles: [Art. 5], stop_if: "Clear match: escalate today. Still run the other tests for uses outside the match."}
+  - {id: 4, name: High-risk as a product, question: "Is it a safety component of, or itself, an Annex I product that needs third-party conformity assessment?", articles: ["Art. 6(1), 6(1a)-(1c)", Annex I]}
+  - {id: 5, name: High-risk by use, question: "Is the intended purpose one of the Annex III use cases?", articles: [Art. 6(2), Annex III]}
+  - {id: 6, name: Exception, question: "Only if test 5 is yes: does an Art. 6(3) condition fit, with no profiling?", articles: ["Art. 6(3)-(4)", Art. 49(2)]}
+  - {id: 7, name: Transparency, question: "Is there an Art. 50 duty, and who holds it?", articles: [Art. 50]}
+  - {id: 8, name: Duties and dates, question: "What follows for this role, and from when?", articles: [Art. 4, Art. 16, Art. 26, Art. 27, Art. 111(2), Art. 113]}
+
+results:
+  - {id: prohibited, label: Prohibited, when: "Test 3 rests on stated facts and no exception in the article fits."}
+  - {id: high-risk, label: High-risk, when: "Test 4 is yes, or test 5 is yes and test 6 is no."}
+  - {id: exception, label: Listed in Annex III but not high-risk by exception, when: "Test 6 is yes. Only as good as the provider's written assessment (Art. 6(4))."}
+  - {id: transparency, label: Transparency duties, when: "Test 7 is yes. Can apply on top of any other result."}
+  - {id: none, label: No specific duties, when: "Tests 3 to 7 are no. Art. 4 still applies to providers and deployers."}
+  - {id: out-of-scope, label: Out of scope, when: "Test 1 is no."}
+  - {id: open, label: Cannot be decided yet, when: "One missing fact decides the level. Name the fact, who has it, and the result for each answer."}
+
+intended_purpose:
+  article: Art. 3(12), Art. 3(13)
+  summary: >
+    Classification follows what the system is meant to be used for, as the provider describes it in
+    instructions, sales material and technical documentation, not the technology. Classify one system
+    and one use at a time; the same tool can have two results for two uses.
+  repurposing: >
+    Using any third-party system, including a general-purpose one, for an Annex III purpose can make the
+    user its provider (Art. 25(1)(c)).
+  draft_guidelines: >
+    A broadly marketed tool that does not consistently exclude high-risk uses may be treated as intended
+    for them; a line in the terms of service alone is not enough (draft guidelines, para. 12).
+
+product_route:
+  both_needed:
+    - The system is a safety component of a product covered by Annex I, or is that product itself (Art. 6(1)(a)).
+    - That product must undergo third-party conformity assessment under the listed legislation (Art. 6(1)(b)).
+  clarifications:
+    - article: Art. 3(14)
+      summary: A component has a safety function when it is intended to prevent or reduce risks to health and safety.
+    - article: Art. 6(1a)
+      summary: Systems used only for user assistance, performance, service efficiency, convenience, automation or quality control, with no safety aspect, are not safety components.
+    - article: Art. 6(1b)
+      summary: If failure or malfunction would endanger health and safety, the system is a safety component despite 6(1a).
+    - article: Art. 6(1c)
+      summary: Third-party assessment needed only for other risks (e.g. radio spectrum) does not meet the second condition.
+  machinery: >
+    Regulation (EU) 2026/1744 moved machinery (Regulation (EU) 2023/1230) from Annex I Section A to
+    Section B. For Section B products only part of the Act applies directly (Art. 2(2)) — have a
+    specialist check which part.
+  caution: A CE mark alone does not prove third-party assessment; many products are self-assessed. Ask for the device class or conformity route.
+
+exception:
+  article: Art. 6(3)
+  rule: >
+    An Annex III system is not high-risk if it poses no significant risk of harm to health, safety or
+    fundamental rights, including by not materially influencing decisions, and at least one condition fits.
+  never_when: >
+    The system profiles natural persons (Art. 6(3), last subparagraph). Profiling means automated use of
+    personal data to evaluate personal aspects, such as work performance, reliability or behaviour
+    (Art. 3(52); GDPR Art. 4(4)). Scoring or ranking people by their data is profiling.
+  conditions:
+    - id: a
+      summary: It does a narrow procedural task.
+      example: Books interview slots, without judging candidates (draft guidelines).
+    - id: b
+      summary: It improves the result of work a person has already finished.
+      example: Polishes the wording of a completed staff review (draft guidelines).
+    - id: c
+      summary: It looks for patterns or deviations in past decisions, and does not replace or sway the finished human assessment without proper human review.
+      example: Anonymous check of past hiring decisions for inconsistency (draft guidelines).
+    - id: d
+      summary: It prepares an assessment that a person then makes.
+      example: Compiles attendance records into a report with no scores or flags (draft guidelines).
+  who_decides: >
+    The provider must write the assessment down before placing the system on the market or putting it into
+    service, and give it to authorities on request (Art. 6(4)). A deployer asks the vendor for it and does
+    not declare the exception on the vendor's behalf.
+  registration:
+    article: Art. 49(2), Annex VIII Section B
+    summary: >
+      Using the exception does not remove registration. The provider registers itself and the system in the
+      EU database and names the condition relied on. Regulation (EU) 2026/1744 kept the duty and removed
+      two data items (Annex VIII Section B points 7 and 9).
+    timing: >
+      Open question. Art. 113 defers Chapter III Sections 1 to 3; Art. 49 is in Section 5, which points to
+      2 August 2026, while the classification rules themselves start on 2 December 2027. Say that it may
+      already apply and needs legal advice.
+
+common_mistakes:
+  - {mistake: Scoring severity times likelihood to find the level, correct: "The Act has no points system; the level follows Art. 5, Art. 6, Annex III and Art. 50."}
+  - {mistake: Treating fraud detection as credit scoring, correct: "Annex III point 5(b) excludes systems used to detect financial fraud. If the same score also decides credit, classify that use separately."}
+  - {mistake: Treating all insurance as high-risk, correct: "Point 5(c) covers risk assessment and pricing of natural persons in life and health insurance only."}
+  - {mistake: Treating identity checks as remote biometric identification, correct: "Point 1(a) leaves out verification that a person is who they claim to be."}
+  - {mistake: Calling emotion recognition always banned, correct: "Art. 5(1)(f) covers workplaces and education, except medical or safety reasons. Elsewhere it is Annex III point 1(c) with Art. 50(3)."}
+  - {mistake: Assuming human review removes high-risk status, correct: "A person in the loop is a duty (Art. 14, 26(2)), not an exception. Only Art. 6(3) can remove the status."}
+  - {mistake: Assuming a small company is exempt, correct: "Size changes paperwork and fine caps, not the level."}
+  - {mistake: Accepting the vendor's label without evidence, correct: "Ask for the written classification and the Art. 6(4) assessment if an exception is claimed."}
+
+vendor_evidence:
+  - The intended purpose as written in the instructions for use
+  - The vendor's own classification, with the article it relies on
+  - If an exception is claimed, the Art. 6(4) assessment and the EU database entry
+  - For products, the device or product class and who assessed conformity
+  - Whether the system profiles people, and from which data
+  - Who marks generated content (Art. 50(2)), and how
+
+review_triggers:
+  - New purpose, new group of affected people or new country
+  - Substantial modification (Art. 3(23)) or a new model version
+  - The output starts to be used in a decision it was not used in before
+  - The Commission adopts or changes the Art. 6 guidelines, or the law changes
+  - An incident or complaint involving the system
+  - At least once a year (Governance Kit suggestion, not a legal deadline)

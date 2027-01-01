@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-system-inventory v0.2.0: REFERENCE DATA
+GOVERNANCE KIT: ai-system-inventory v0.2.1: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/ai-inventory/record-fields.yaml =====
@@ -53,8 +53,8 @@ framework_basis:
     ref: Art. 6(4)
     summary: >
       A provider that concludes an Annex III system is not high-risk under Art. 6(3) must document that
-      assessment before placing it on the market or putting it into service. Registration rules for these
-      systems were changed by Regulation (EU) 2026/1744 — needs checking before stating them.
+      assessment before placing it on the market or putting it into service, and register the system
+      (Art. 49(2)).
 
 control_status_values:
   Recorded: The user said it exists.
@@ -293,7 +293,7 @@ fields:
       Screening tier — Prohibited (possible) / High-risk (likely) / Transparency / Minimal / Not an AI
       system / Unclear. When High-risk and Transparency both apply, record both.
     essential: true
-    why: Sorts the follow-up work. Confirm with ai-act-risk-classification (planned skill) or a qualified reviewer.
+    why: Sorts the follow-up work. Confirm with the ai-act-risk-classification skill and a qualified reviewer.
   - id: confidence
     group: Screening
     label: Confidence in the screening tier — High / Medium / Low — and the fact that would change it
@@ -411,7 +411,8 @@ routes:
     summary: >
       The AI system is a safety component of a product, or is itself a product, covered by the Union
       harmonisation legislation listed in Annex I (e.g. machinery, toys, lifts, medical devices, radio
-      equipment, vehicles) and that product must undergo third-party conformity assessment.
+      equipment, vehicles) and that product must undergo third-party conformity assessment. Art. 6(1a)-(1c),
+      added by Regulation (EU) 2026/1744, narrow what counts as a safety component (classification.yaml).
   - id: annex-iii
     article: Art. 6(2)
     summary: The AI system is intended to be used for one of the use cases listed in Annex III.
@@ -425,8 +426,9 @@ derogation:
     performs a preparatory task. It is always high-risk if it profiles natural persons. The provider
     must document the assessment before placing the system on the market.
   caution: >
-    Registration and documentation rules for such systems were amended by Regulation (EU) 2026/1744 —
-    verify the consolidated text before advising on them.
+    The provider must also register such a system in the EU database (Art. 49(2)). Regulation (EU)
+    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). Whether it
+    applies before 2 December 2027 is an open question; see classification.yaml.
 
 areas:
   - point: 1
@@ -677,12 +679,14 @@ practices:
     signals: ["live facial recognition in public spaces by police"]
 
   - id: intimate-imagery-csam
-    article: Art. 5 (point added by Regulation (EU) 2026/1744 — verify point reference in the consolidated text)
+    article: Art. 5(1)(ba) and 5(1)(bb), with Art. 5(1a) and 5(1b) (added by Regulation (EU) 2026/1744; references checked 2027-01-01)
     applies_from: 2026-12-02
     summary: >
       Placing on the market, putting into service or using AI systems that generate or manipulate
-      non-consensual intimate imagery of identifiable people ("nudification") or child sexual abuse
-      material.
+      realistic intimate imagery of identifiable people without their explicit consent (point (ba)) or child
+      sexual abuse material (point (bb)). Providers are caught where this is the intended purpose, or a
+      foreseeable and reproducible result without adequate safeguards; deployers where they use the system
+      for that purpose (Art. 5(1a)).
     signals: ["image generators without safeguards against intimate deepfakes"]
 
 ===== FILE: references/knowledge/eu-ai-act/scope-and-roles.yaml =====
@@ -1042,7 +1046,7 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 | AI-001 | {name} | {Provider / Deployer, with article} | {Prohibited (possible) / High-risk (likely) / Transparency / Minimal / Not an AI system / Unclear} | {e.g. Annex III point 4(a); Art. 26} | {High / Medium / Low} | {missing fact} |
 
 - **Reference baseline:** {meta.baseline from timeline.yaml}, verified {meta.verified_on}.
-- **Notes on flagged tools:** {For each tool flagged Prohibited (possible) or High-risk (likely): two or three sentences with the reasoning and articles, what is still unknown (first put into service, what the vendor says about its class, human oversight, logs, AI literacy, data protection and fundamental rights assessments), and when the duties start, from the timeline data. Name the next step: a qualified reviewer, or the planned `ai-act-risk-classification` skill.}
+- **Notes on flagged tools:** {For each tool flagged Prohibited (possible) or High-risk (likely): two or three sentences with the reasoning and articles, what is still unknown (first put into service, what the vendor says about its class, human oversight, logs, AI literacy, data protection and fundamental rights assessments), and when the duties start, from the timeline data. Name the next step: a qualified reviewer, starting from the `ai-act-risk-classification` skill, which takes the card above.}
 
 ## Keeping this up to date
 

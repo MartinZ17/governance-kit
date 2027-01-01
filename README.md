@@ -24,8 +24,8 @@ Getting answers usually means working through long regulations and standards (th
 
 Describe your situation in plain words, in the AI assistant you already use. You get a structured first deliverable in minutes: every finding tied to a specific article or clause, with a confidence level, and a clear list of what to do first.
 
-**Available today:** an EU AI Act x-ray of your AI systems, and an AI system inventory (your AI register).
-**Coming next:** risk classification, impact assessments, AI policies, and a crosswalk to ISO/IEC 42001 and the NIST AI RMF — then data governance skills based on DAMA-DMBOK: program set-up, maturity assessment, data policies, business glossary and data contracts.
+**Available today:** an EU AI Act x-ray of your AI systems, an AI system inventory (your AI register), and a risk classification for a single system.
+**Coming next:** impact assessments, AI policies, and a crosswalk to ISO/IEC 42001 and the NIST AI RMF — then data governance skills based on DAMA-DMBOK: program set-up, maturity assessment, data policies, business glossary and data contracts.
 
 > **Not legal advice.** Outputs are drafts for review by a qualified person. See [DISCLAIMER.md](DISCLAIMER.md).
 
@@ -35,7 +35,7 @@ Describe your situation in plain words, in the AI assistant you already use. You
 |---|---|---|
 | [`ai-governance-xray`](skills/ai-governance/ai-governance-xray/) | A fast first scan of an organisation's AI use: which systems fall under the EU AI Act, their likely risk category, what applies now and later, and the biggest gaps — each finding tied to an article | ✅ Available |
 | [`ai-system-inventory`](skills/ai-governance/ai-system-inventory/) | An AI register. It asks for the facts it is missing, then gives one 18-line record per AI system — version, purpose, owners, vendor and country, status, affected people, provider or deployer role, decisions, data, a first EU AI Act level with its article, model card, controls, last review and follow-ups — plus a CSV and an intake form for departments | ✅ Available |
-| `ai-act-risk-classification` | Detailed risk classification, role and obligations | Planned |
+| [`ai-act-risk-classification`](skills/ai-governance/ai-act-risk-classification/) | A reasoned classification of one AI system, ready for review and sign-off. Runs eight tests in order — scope, role, prohibited practice, high-risk product, Annex III use, Art. 6(3) exception, transparency, duties and dates — with the fact, article and confidence for each, and what would change the result | ✅ Available |
 | `ai-act-impact-assessment` | FRIA and AI impact assessment through to a finished document | Planned |
 | `ai-policy-generator` | AI acceptable use policy, approval of new AI tools, vendor questionnaire | Planned |
 | `ai-framework-crosswalk` | EU AI Act ↔ ISO/IEC 42001 ↔ NIST AI RMF | Planned |

@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-governance-xray v0.1.2: REFERENCE DATA
+GOVERNANCE KIT: ai-governance-xray v0.1.3: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/eu-ai-act/annex-iii.yaml =====
@@ -21,7 +21,8 @@ routes:
     summary: >
       The AI system is a safety component of a product, or is itself a product, covered by the Union
       harmonisation legislation listed in Annex I (e.g. machinery, toys, lifts, medical devices, radio
-      equipment, vehicles) and that product must undergo third-party conformity assessment.
+      equipment, vehicles) and that product must undergo third-party conformity assessment. Art. 6(1a)-(1c),
+      added by Regulation (EU) 2026/1744, narrow what counts as a safety component (classification.yaml).
   - id: annex-iii
     article: Art. 6(2)
     summary: The AI system is intended to be used for one of the use cases listed in Annex III.
@@ -35,8 +36,9 @@ derogation:
     performs a preparatory task. It is always high-risk if it profiles natural persons. The provider
     must document the assessment before placing the system on the market.
   caution: >
-    Registration and documentation rules for such systems were amended by Regulation (EU) 2026/1744 —
-    verify the consolidated text before advising on them.
+    The provider must also register such a system in the EU database (Art. 49(2)). Regulation (EU)
+    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). Whether it
+    applies before 2 December 2027 is an open question; see classification.yaml.
 
 areas:
   - point: 1
@@ -328,12 +330,14 @@ practices:
     signals: ["live facial recognition in public spaces by police"]
 
   - id: intimate-imagery-csam
-    article: Art. 5 (point added by Regulation (EU) 2026/1744 — verify point reference in the consolidated text)
+    article: Art. 5(1)(ba) and 5(1)(bb), with Art. 5(1a) and 5(1b) (added by Regulation (EU) 2026/1744; references checked 2027-01-01)
     applies_from: 2026-12-02
     summary: >
       Placing on the market, putting into service or using AI systems that generate or manipulate
-      non-consensual intimate imagery of identifiable people ("nudification") or child sexual abuse
-      material.
+      realistic intimate imagery of identifiable people without their explicit consent (point (ba)) or child
+      sexual abuse material (point (bb)). Providers are caught where this is the intended purpose, or a
+      foreseeable and reproducible result without adequate safeguards; deployers where they use the system
+      for that purpose (Art. 5(1a)).
     signals: ["image generators without safeguards against intimate deepfakes"]
 
 ===== FILE: references/knowledge/eu-ai-act/scope-and-roles.yaml =====

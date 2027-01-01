@@ -17,7 +17,8 @@ routes:
     summary: >
       The AI system is a safety component of a product, or is itself a product, covered by the Union
       harmonisation legislation listed in Annex I (e.g. machinery, toys, lifts, medical devices, radio
-      equipment, vehicles) and that product must undergo third-party conformity assessment.
+      equipment, vehicles) and that product must undergo third-party conformity assessment. Art. 6(1a)-(1c),
+      added by Regulation (EU) 2026/1744, narrow what counts as a safety component (classification.yaml).
   - id: annex-iii
     article: Art. 6(2)
     summary: The AI system is intended to be used for one of the use cases listed in Annex III.
@@ -31,8 +32,9 @@ derogation:
     performs a preparatory task. It is always high-risk if it profiles natural persons. The provider
     must document the assessment before placing the system on the market.
   caution: >
-    Registration and documentation rules for such systems were amended by Regulation (EU) 2026/1744 —
-    verify the consolidated text before advising on them.
+    The provider must also register such a system in the EU database (Art. 49(2)). Regulation (EU)
+    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). Whether it
+    applies before 2 December 2027 is an open question; see classification.yaml.
 
 areas:
   - point: 1

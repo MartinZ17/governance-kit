@@ -64,7 +64,7 @@
 | AI-001 | {name} | {Provider / Deployer, with article} | {Prohibited (possible) / High-risk (likely) / Transparency / Minimal / Not an AI system / Unclear} | {e.g. Annex III point 4(a); Art. 26} | {High / Medium / Low} | {missing fact} |
 
 - **Reference baseline:** {meta.baseline from timeline.yaml}, verified {meta.verified_on}.
-- **Notes on flagged tools:** {For each tool flagged Prohibited (possible) or High-risk (likely): two or three sentences with the reasoning and articles, what is still unknown (first put into service, what the vendor says about its class, human oversight, logs, AI literacy, data protection and fundamental rights assessments), and when the duties start, from the timeline data. Name the next step: a qualified reviewer, or the planned `ai-act-risk-classification` skill.}
+- **Notes on flagged tools:** {For each tool flagged Prohibited (possible) or High-risk (likely): two or three sentences with the reasoning and articles, what is still unknown (first put into service, what the vendor says about its class, human oversight, logs, AI literacy, data protection and fundamental rights assessments), and when the duties start, from the timeline data. Name the next step: a qualified reviewer, starting from the `ai-act-risk-classification` skill, which takes the card above.}
 
 ## Keeping this up to date
 
