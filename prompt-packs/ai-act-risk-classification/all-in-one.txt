@@ -87,7 +87,7 @@ routes:
       The AI system is a safety component of a product, or is itself a product, covered by the Union
       harmonisation legislation listed in Annex I (e.g. machinery, toys, lifts, medical devices, radio
       equipment, vehicles) and that product must undergo third-party conformity assessment. Art. 6(1a)-(1c),
-      added by Regulation (EU) 2026/1744, narrow what counts as a safety component (classification.yaml).
+      added by Regulation (EU) 2026/1744, narrow what counts as a safety component.
   - id: annex-iii
     article: Art. 6(2)
     summary: The AI system is intended to be used for one of the use cases listed in Annex III.
@@ -102,8 +102,9 @@ derogation:
     must document the assessment before placing the system on the market.
   caution: >
     The provider must also register such a system in the EU database (Art. 49(2)). Regulation (EU)
-    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). Whether it
-    applies before 2 December 2027 is an open question; see classification.yaml.
+    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). The
+    article is not deferred, but the classification rules it depends on start on 2 December 2027, so it most
+    likely has effect from then; not officially settled.
 
 areas:
   - point: 1
@@ -168,6 +169,7 @@ meta:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
     - https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6
+    - https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-high-risk-systems
   verified_on: 2027-01-01
   notes: >
     Own summaries. Annex III use cases are in annex-iii.yaml, Art. 5 in prohibited-practices.yaml, Art. 50
@@ -177,8 +179,8 @@ meta:
 guidance_status:
   document: Draft Commission guidelines on the classification of high-risk AI systems (Art. 6(5))
   status: >
-    Draft of 19 May 2026; consultation closed 23 July 2026. No final version found by 9 December 2026.
-    Check whether it has been adopted since.
+    Draft of 19 May 2026; consultation closed 23 July 2026. The
+    Commission's page (last updated 1 December 2026, seen in a copy of 30 December) still calls it a draft. The Commission had announced adoption by the end of 2026, so check before use.
   how_to_use: Not binding. Anything marked "draft guidelines" below is orientation, never the legal basis.
 
 # The eight tests, in order. Every test gets a result, the fact it rests on, an article and a confidence.
@@ -242,12 +244,17 @@ product_route:
       summary: If failure or malfunction would endanger health and safety, the system is a safety component despite 6(1a).
     - article: Art. 6(1c)
       summary: Third-party assessment needed only for other risks (e.g. radio spectrum) does not meet the second condition.
-  machinery: >
-    Regulation (EU) 2026/1744 moved machinery (Regulation (EU) 2023/1230) from Annex I Section A to
-    Section B. For high-risk systems in Section B products only a few articles apply directly
-    (Art. 2(2): mainly Art. 6(1), 60a and 102 to 112), so do not list the usual high-risk duties; the
-    product law carries them. For other Art. 6(1) systems some duties may be limited where product law
-    already covers them (Art. 2(13)). Have a specialist check.
+  section_b: >
+    For high-risk systems under Art. 6(1) in Section B products (vehicles, aviation, rail, marine and, since
+    27 July 2026, machinery under Regulation (EU) 2023/1230), only Art. 6(1), 60a and 102 to 112 apply
+    (Art. 2(2)). Do not list Art. 8 to 27 as duties: the requirements come through the product law. For
+    machinery the Commission must add them by delegated acts that apply by 2 August 2028 (Regulation (EU)
+    2026/1744, recital 42). Art. 2(2) does not name Art. 4, 5 or 50 either; how they apply to such a system
+    needs a specialist. AI used in a factory for another purpose, such as rating workers, is judged under
+    Annex III as usual.
+  section_a: >
+    For Section A products (e.g. medical devices) the Commission may limit some duties in Art. 9 to 15 and
+    17 to 25 where product law already covers them; the delegated acts are due by 2 August 2027 (Art. 2(13)).
   caution: A CE mark alone does not prove third-party assessment; many products are self-assessed. Ask for the device class or conformity route. If the user or vendor sheet states that a notified body assessed it, take that as the fact, result High-risk, and ask for the certificate as evidence.
 
 exception:
@@ -283,12 +290,20 @@ exception:
       EU database and names the condition relied on. Regulation (EU) 2026/1744 kept the duty and removed
       two data items (Annex VIII Section B points 7 and 9).
     timing: >
-      Open question. Art. 113 defers Chapter III Sections 1 to 3; Art. 49 is in Section 5, which points to
-      2 August 2026, while the classification rules themselves start on 2 December 2027. Say that it may
-      already apply and needs legal advice. This question is about systems using the exception. For systems
-      that are high-risk, conformity, declaration, CE marking and registration are provider duties under
-      Art. 16 (Section 3), so give them the high-risk date. Art. 86 (right to explanation, Chapter IX)
-      raises the same timing question; use the high-risk date and say it needs checking.
+      Checked 2027-01-01. Art. 49 is in Chapter III Section 5, which Art. 113 does not defer, so the article
+      itself has applied since 2 August 2026. The rules it depends on (Art. 6(2)-(4), Section 1) start on
+      2 December 2027. Most likely reading: registration in practice from 2 December 2027. No official
+      statement found that settles it, so advise preparing the entry now and name the other reading.
+      For systems that are high-risk, conformity, declaration, CE marking and registration are provider
+      duties under Art. 16 (Section 3): give them the high-risk date.
+
+right_to_explanation:
+  article: Art. 86
+  timing: >
+    Checked 2027-01-01. Chapter IX is not deferred, so the article has applied since 2 August 2026, but it
+    covers only high-risk systems listed in Annex III, and that classification starts on 2 December 2027.
+    Most likely reading: in practice from 2 December 2027; not settled by a court or the Commission. GDPR
+    rights on automated decisions (Art. 15 and 22) already apply.
 
 common_mistakes:
   - {mistake: Scoring severity times likelihood to find the level, correct: "The Act has no points system; the level follows Art. 5, Art. 6, Annex III and Art. 50."}
@@ -372,7 +387,10 @@ high_risk_deployers:
         credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)). Systems in
         Annex III point 2 (critical infrastructure) are excluded from the FRIA (Art. 27(1)).
     - article: Art. 86
-      summary: Annex III systems only (except point 2). People affected by a decision based on the system have a right to a clear explanation of its role.
+      summary: >
+        Annex III systems only (except point 2). People affected by a decision based on the system have a right to a clear explanation of its role. The article
+        is not deferred, but the Annex III classification it depends on starts on 2 December 2027, so it most
+        likely has effect from then; not officially settled.
 
 high_risk_providers:
   applies: see timeline.yaml

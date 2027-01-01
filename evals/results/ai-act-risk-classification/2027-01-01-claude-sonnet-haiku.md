@@ -33,3 +33,4 @@ First run: Sonnet 108/112, Haiku 100/112. In the latest graded runs the level an
 - Smaller models sometimes mark an assumption as "Stated" and rate confidence too high.
 - The ban on the skill using draft Commission guidelines as legal basis is not covered by a case yet.
 - `ai-governance-xray` v0.1.3 and `ai-system-inventory` v0.2.1 use updated reference data; their own scenarios were not rerun.
+- After these runs the timing notes for Art. 49(2) and Art. 86 and the Annex I Section A and B notes were made more precise. No case covers machinery yet.

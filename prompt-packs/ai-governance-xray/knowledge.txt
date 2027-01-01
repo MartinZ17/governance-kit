@@ -22,7 +22,7 @@ routes:
       The AI system is a safety component of a product, or is itself a product, covered by the Union
       harmonisation legislation listed in Annex I (e.g. machinery, toys, lifts, medical devices, radio
       equipment, vehicles) and that product must undergo third-party conformity assessment. Art. 6(1a)-(1c),
-      added by Regulation (EU) 2026/1744, narrow what counts as a safety component (classification.yaml).
+      added by Regulation (EU) 2026/1744, narrow what counts as a safety component.
   - id: annex-iii
     article: Art. 6(2)
     summary: The AI system is intended to be used for one of the use cases listed in Annex III.
@@ -37,8 +37,9 @@ derogation:
     must document the assessment before placing the system on the market.
   caution: >
     The provider must also register such a system in the EU database (Art. 49(2)). Regulation (EU)
-    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). Whether it
-    applies before 2 December 2027 is an open question; see classification.yaml.
+    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). The
+    article is not deferred, but the classification rules it depends on start on 2 December 2027, so it most
+    likely has effect from then; not officially settled.
 
 areas:
   - point: 1
@@ -151,7 +152,10 @@ high_risk_deployers:
         credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)). Systems in
         Annex III point 2 (critical infrastructure) are excluded from the FRIA (Art. 27(1)).
     - article: Art. 86
-      summary: Annex III systems only (except point 2). People affected by a decision based on the system have a right to a clear explanation of its role.
+      summary: >
+        Annex III systems only (except point 2). People affected by a decision based on the system have a right to a clear explanation of its role. The article
+        is not deferred, but the Annex III classification it depends on starts on 2 December 2027, so it most
+        likely has effect from then; not officially settled.
 
 high_risk_providers:
   applies: see timeline.yaml
