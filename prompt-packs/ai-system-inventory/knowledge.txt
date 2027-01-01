@@ -522,7 +522,10 @@ high_risk_deployers:
     - article: Art. 26(6)
       summary: Keep automatically generated logs under the deployer's control for at least six months, unless other law says otherwise.
     - article: Art. 26(7)
-      summary: Employers must inform workers' representatives and affected workers before putting a high-risk system into use at the workplace.
+      summary: >
+        Employers must inform workers' representatives and affected workers before using a high-risk system at
+        the workplace when those workers will be subject to it. Systems about customers, patients or job
+        applicants are covered by Art. 26(11), not by this duty.
     - article: Art. 26(8)
       summary: >
         Public authority deployers must register their use in the EU database (Art. 49(3)). Exception:
@@ -530,15 +533,15 @@ high_risk_deployers:
     - article: Art. 26(9)
       summary: Use the provider's information to carry out a GDPR data protection impact assessment where required.
     - article: Art. 26(11)
-      summary: Inform people that they are subject to a high-risk system that makes or assists decisions about them.
+      summary: Annex III systems only. Inform people that they are subject to a high-risk system that makes or assists decisions about them.
     - article: Art. 27
       summary: >
-        Fundamental rights impact assessment (FRIA) before first use, required for deployers that are
+        Annex III systems only. Fundamental rights impact assessment (FRIA) before first use, required for deployers that are
         public bodies or private entities providing public services, and for deployers using systems for
         credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)). Systems in
         Annex III point 2 (critical infrastructure) are excluded from the FRIA (Art. 27(1)).
     - article: Art. 86
-      summary: People affected by a decision based on a high-risk system have a right to a clear explanation of the system's role.
+      summary: Annex III systems only (except point 2). People affected by a decision based on the system have a right to a clear explanation of its role.
 
 high_risk_providers:
   applies: see timeline.yaml

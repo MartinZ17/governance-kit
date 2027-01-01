@@ -20,9 +20,9 @@ guidance_status:
 
 # The eight tests, in order. Every test gets a result, the fact it rests on, an article and a confidence.
 tests:
-  - {id: 1, name: In scope, question: "Is it an AI system, and does the Act apply?", articles: [Art. 3(1), Art. 2], stop_if: "Not an AI system or excluded: say why; result is Out of scope."}
+  - {id: 1, name: In scope, question: "Is it an AI system, and does the Act apply?", articles: [Art. 3(1), Art. 2], stop_if: "Not an AI system or excluded: say why; result is Out of scope. Show tests 2 to 8 as not run."}
   - {id: 2, name: Role, question: "Provider, deployer or both, for this use?", articles: [Art. 3(3), Art. 3(4), Art. 25(1)]}
-  - {id: 3, name: Prohibited practice, question: "Does a stated fact match a practice in Art. 5?", articles: [Art. 5], stop_if: "Clear match: escalate today. Still run the other tests for uses outside the match."}
+  - {id: 3, name: Prohibited practice, question: "Does a stated fact match a practice in Art. 5?", articles: [Art. 5], stop_if: "Clear match: escalate today. Still run the other tests for uses outside the match, but list no high-risk duties for the banned use."}
   - {id: 4, name: High-risk as a product, question: "Is it a safety component of, or itself, an Annex I product that needs third-party conformity assessment?", articles: ["Art. 6(1), 6(1a)-(1c)", Annex I]}
   - {id: 5, name: High-risk by use, question: "Is the intended purpose one of the Annex III use cases?", articles: [Art. 6(2), Annex III]}
   - {id: 6, name: Exception, question: "Only if test 5 is yes: does an Art. 6(3) condition fit, with no profiling?", articles: ["Art. 6(3)-(4)", Art. 49(2)]}
@@ -46,10 +46,25 @@ intended_purpose:
     and one use at a time; the same tool can have two results for two uses.
   repurposing: >
     Using any third-party system, including a general-purpose one, for an Annex III purpose can make the
-    user its provider (Art. 25(1)(c)).
+    user its provider (Art. 25(1)(c)). This is the likely reading when staff use a general tool for it; keep
+    confidence in the role at Medium and say a lawyer should confirm.
   draft_guidelines: >
     A broadly marketed tool that does not consistently exclude high-risk uses may be treated as intended
     for them; a line in the terms of service alone is not enough (draft guidelines, para. 12).
+
+  who_is_what: >
+    In that case the organisation holds both roles for that use: provider through Art. 25(1)(c) and deployer
+    because it uses the system (Art. 3(4)). Typing into a general chatbot is enough; no own tool is needed.
+    First action: pause that use, or move it to a tool made and documented for it, until the role is clear.
+
+already_in_use:
+  article: Art. 111(2)
+  rule: >
+    A high-risk system put into service before its application date (2 December 2027 for Annex III, 2 August
+    2028 for Annex I) is caught only if its design changes significantly on or after that date. Changes made
+    before the date do not count. Systems intended for public authorities must comply by 2 August 2030 in any
+    case. Present the duties as "from the date, subject to Art. 111(2)". The level itself does not change,
+    and Art. 5, Art. 4, Art. 50 and GDPR are not affected.
 
 product_route:
   both_needed:
@@ -59,16 +74,18 @@ product_route:
     - article: Art. 3(14)
       summary: A component has a safety function when it is intended to prevent or reduce risks to health and safety.
     - article: Art. 6(1a)
-      summary: Systems used only for user assistance, performance, service efficiency, convenience, automation or quality control, with no safety aspect, are not safety components.
+      summary: Systems used only for user assistance, performance, service efficiency, convenience, automation or quality control, with no safety aspect, are not safety components. Cost-saving maintenance planning can fall here when safety functions run separately; that is an interpretation, so say so.
     - article: Art. 6(1b)
       summary: If failure or malfunction would endanger health and safety, the system is a safety component despite 6(1a).
     - article: Art. 6(1c)
       summary: Third-party assessment needed only for other risks (e.g. radio spectrum) does not meet the second condition.
   machinery: >
     Regulation (EU) 2026/1744 moved machinery (Regulation (EU) 2023/1230) from Annex I Section A to
-    Section B. For Section B products only part of the Act applies directly (Art. 2(2)) — have a
-    specialist check which part.
-  caution: A CE mark alone does not prove third-party assessment; many products are self-assessed. Ask for the device class or conformity route.
+    Section B. For high-risk systems in Section B products only a few articles apply directly
+    (Art. 2(2): mainly Art. 6(1), 60a and 102 to 112), so do not list the usual high-risk duties; the
+    product law carries them. For other Art. 6(1) systems some duties may be limited where product law
+    already covers them (Art. 2(13)). Have a specialist check.
+  caution: A CE mark alone does not prove third-party assessment; many products are self-assessed. Ask for the device class or conformity route. If the user or vendor sheet states that a notified body assessed it, take that as the fact, result High-risk, and ask for the certificate as evidence.
 
 exception:
   article: Art. 6(3)
@@ -105,7 +122,10 @@ exception:
     timing: >
       Open question. Art. 113 defers Chapter III Sections 1 to 3; Art. 49 is in Section 5, which points to
       2 August 2026, while the classification rules themselves start on 2 December 2027. Say that it may
-      already apply and needs legal advice.
+      already apply and needs legal advice. This question is about systems using the exception. For systems
+      that are high-risk, conformity, declaration, CE marking and registration are provider duties under
+      Art. 16 (Section 3), so give them the high-risk date. Art. 86 (right to explanation, Chapter IX)
+      raises the same timing question; use the high-risk date and say it needs checking.
 
 common_mistakes:
   - {mistake: Scoring severity times likelihood to find the level, correct: "The Act has no points system; the level follows Art. 5, Art. 6, Annex III and Art. 50."}

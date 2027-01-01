@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 - `prohibited-practices.yaml`: the prohibitions added in 2026 are now cited as Art. 5(1)(ba) and (bb), with the scope rules of Art. 5(1a).
 - `annex-iii.yaml` and `record-fields.yaml`: registration of systems using the Art. 6(3) exception was kept, not dropped (Art. 49(2)); Art. 6(1a)-(1c) noted.
+- `obligations.yaml`: Art. 26(11), 27 and 86 marked as Annex III only; Art. 26(7) limited to workers who are subject to the system.
 - `ai-governance-xray` v0.1.3 and `ai-system-inventory` v0.2.1: updated reference data and links to the new skill.
 - Inventory report: "May be banned" and "data risk now" labels; long question lists per owner replaced by the questions asked up front and up to three follow-ups per system.
 

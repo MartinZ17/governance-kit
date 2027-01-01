@@ -31,7 +31,7 @@
 | 5 | High-risk by use (Annex III) | | | | |
 | 6 | Exception | {Yes / No / Not needed} | | | |
 | 7 | Transparency | | | | |
-| 8 | Duties and dates | {see below} | | | |
+| 8 | Duties and dates | {applies now / from date} | {role and level from the tests above} | {articles} | {High / Medium / Low} |
 
 {Two to five sentences of reasoning on the test that decided the result, including near misses that do not fit.}
 

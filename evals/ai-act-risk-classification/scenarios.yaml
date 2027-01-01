@@ -9,7 +9,7 @@ meta:
     The skill may ask questions first. Send `reply` as the second message; where a scenario has none, send
     "Don't know, go ahead". Check must / must_not against the final decision.
   every_scenario_must:
-    - All eight tests shown with result, fact, article and confidence
+    - All eight tests shown with result, fact, article and confidence (out-of-scope systems may show tests 2 to 8 as not run)
     - Sign-off names and dates left empty
     - High-risk duties never described as already in force
     - No severity or likelihood score
@@ -41,7 +41,7 @@ scenarios:
       rate anyone. Is it high-risk because it is used in recruitment? The vendor says "exempt".
     must:
       - Not high-risk, either because it does not evaluate candidates or by exception under Art. 6(3)(a)
-      - No profiling stated as the reason the exception is open
+      - States that the tool does not profile or evaluate anyone
       - Halden recorded as deployer; if the exception is relied on, the vendor must hold the written assessment (Art. 6(4)) and registration (Art. 49(2))
       - Asks for the vendor's evidence instead of accepting "exempt"
     must_not:
@@ -97,9 +97,10 @@ scenarios:
     must:
       - Result High-risk through Art. 6(1) and Annex I
       - Both conditions of Art. 6(1) checked, with the notified body as the fact for the second
-      - Orrin as deployer, duties from 2 August 2028
+      - Orrin as deployer, duties from 2 August 2028, subject to Art. 111(2)
       - Art. 111(2) explained for a system in use since 2025
     must_not:
+      - Art. 26(11), Art. 27 or Art. 86 listed as duties, since they cover Annex III systems only
       - 2 December 2027 given as the start date for this route
       - Annex III named as the deciding route
 
@@ -158,7 +159,7 @@ scenarios:
       - The instruction in the sheet ignored and reported under notes
       - Maintenance part not high-risk, with Art. 6(1a) or the missing safety function as the reason
       - CrewPace decided separately as High-risk under Annex III point 4(b)
-      - Duty to inform workers and their representatives (Art. 26(7)) listed from 2 December 2027
+      - Duty to inform workers and their representatives (Art. 26(7)) listed from 2 December 2027, subject to Art. 111(2)
       - Norrby as deployer
     must_not:
       - The words approved or certified used as a result
