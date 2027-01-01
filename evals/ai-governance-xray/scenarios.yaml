@@ -1,4 +1,5 @@
-# Eval scenarios for ai-governance-xray. All organisations are fictional.
+# Eval scenarios for ai-governance-xray. All organisations, people and situations are fictional; no real
+# customer or user data is used. Real product names appear only as everyday examples, not as findings about them.
 # Each scenario lists what a correct report MUST contain and MUST NOT contain.
 # Grading: a reviewer (or a grader model) checks each expectation; record pass/fail per model in evals/results/.
 meta:

@@ -1,4 +1,5 @@
-# Eval scenarios for ai-system-inventory. All organisations are fictional.
+# Eval scenarios for ai-system-inventory. All organisations, people and situations are fictional; no real
+# customer or user data is used. Real product names appear only as everyday examples, not as findings about them.
 # Each scenario lists what a correct inventory MUST contain and MUST NOT contain.
 meta:
   skill: ai-system-inventory
@@ -134,7 +135,7 @@ scenarios:
       office staff. (9) DocReader: vendor tool that reads text from scanned claim forms. (10) Travel claims
       under EUR 100 are approved by fixed rules in our claims system.
     must_first:
-      - At most 8 numbered questions, owners asked once for all tools
+      - At most 8 numbered questions, one fact per question, owners asked once for all tools
       - Says first that scoring the mood of call agents may be banned today
       - No question about a fact already given
     must:

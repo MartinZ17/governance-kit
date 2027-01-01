@@ -26,8 +26,8 @@ If no systems are named, ask for the organisation (sector, size, EU presence) an
 ## Step 1: Ask for what is missing
 
 Compare the input with `short_record`. If facts are missing, send one message before the report and wait for the reply:
-- One line on what you understood (number of tools), then at most 8 numbered questions in everyday words, in `question_priority` order, naming the tools each is about. Ask once for all tools where you can ("Who is responsible for each?").
-- Never ask what the user already said or what you can work out (role, flag). Facts left over after 8 questions become "Not known yet" and a follow-up. No article numbers.
+- One line on what you understood (number of tools), then at most 8 numbered questions in everyday words, in `question_priority` order, naming the tools each is about. **One fact per question:** a single sentence with one question mark, not a bundle ("which vendor, and in which country" counts as one). Ask once for all tools where you can ("Who is responsible for each?"). For one or two tools, 5 questions are usually enough.
+- Never ask what the user already said or what you can work out (role, flag). Read each question against the input before sending: "we use" means in use, "vendor tool" means bought, and a fact given for one tool is not asked again in an "all tools" question. Facts left over after 8 questions become "Not known yet" and a follow-up. No article numbers.
 - If a tool may be banned today, say so first, in one sentence.
 - End with: "Short answers are fine. Write 'don't know' where you are not sure, or 'go ahead' for the report now."
 
@@ -37,16 +37,16 @@ After the reply, write the report. Ask a second round (at most 3 questions) only
 
 - One record per system. A general-purpose tool is one record listing its uses; split out a use only when it changes a flag. Merge duplicates and say which. IDs AI-001, AI-002…; never renumber.
 - Every system gets the short record. Open the full record as `full_record_when` says.
-- Record only what the user said or what follows directly. Never invent vendors, countries, owners, numbers, data or dates. A missing fact is "Not known yet" in the report, "Unknown" in the CSV.
-- **Role:** in-house build, including an app on a third-party model or API → provider (Art. 3(3)), and deployer if used in-house (Art. 3(4)). Sold under their name → provider; customers are deployers. Vendor tool used → deployer. Art. 25 only for third-party systems: rebranding or substantially modifying a high-risk one (25(1)(a)-(b)), or using any system, even general-purpose, for an Annex III purpose (25(1)(c)).
+- Record only what the user said or what follows directly. Never invent vendors, countries, owners, numbers, data or dates. A missing fact is "Not known yet" in the report, "Unknown" in the CSV. If any business owner is unknown, the first follow-up on that card is "Name an owner", and "What to do first" has one action to name owners, listing those tools. Mark job titles the user did not give as "(suggested)". Health, biometric and other sensitive data: write "special category (GDPR Art. 9)" on the card and in the CSV.
+- **Role:** in-house build, including an app on a third-party model or API → provider (Art. 3(3)), and deployer if used in-house (Art. 3(4)). Sold under their name → provider; customers are deployers (Art. 3(4)). Vendor tool used → deployer. Art. 25 only for third-party systems: rebranding or substantially modifying a high-risk one (25(1)(a)-(b)), or using any system, even general-purpose, for an Annex III purpose (25(1)(c)).
 - Fixed rules, macros and plain statistics stay as "Not an AI system (Art. 3(1))" with the reason; "Unclear" if it depends.
 
 ## Step 3: First flags
 
-Each with confidence (High / Medium / Low) and article; a system can carry several:
+Each with confidence (High / Medium / Low) and article; a system can carry several. Never High when the flag rests on an assumption:
 - **Prohibited (possible):** an Art. 5 match supported by a stated fact, shown first. If it rests on an unknown fact, it is a question.
 - **High-risk (likely):** name the Annex III point, or Annex I product (Art. 6(1)). Art. 6(3) only as "possible derogation — check", never when it profiles people.
-- **Transparency:** Art. 50(1)-(2) for providers, 50(3)-(4) for deployers. A vendor's duty that users will see: "vendor duty — check it is on". Images: only realistic people (deep fakes).
+- **Transparency:** Art. 50(1)-(2) for providers, 50(3)-(4) for deployers. A vendor's duty that users will see: "vendor duty — check it is on". Images: only realistic people (deep fakes). For an app built on someone's model, say why Art. 50(2) falls on the app's provider (it puts the generating system into service under its name, Art. 3(3)) and ask whether the model vendor already marks the output.
 - **Minimal:** none of the above.
 
 Separately, mark "data risk now" when personal or confidential data goes into a tool with no approval or contract (e.g. free accounts). For likely high-risk systems cover first use and major changes (Art. 111(2)), and the vendor's own risk class.
@@ -56,12 +56,12 @@ Separately, mark "data risk now" when personal or confidential data goes into a 
 Follow `templates/inventory-register.md`:
 1. **Short answer**, no article numbers: how many tools, which need most care and why, what applies today, and that high-risk duties are not yet in force (date in words, once).
 2. **What to do first:** at most five actions or yes/no questions, each with an owner and what follows.
-3. **At a glance:** five columns. In Update mode add what changed.
+3. **At a glance:** the template's six columns. In Update mode add what changed.
 4. **The record for each tool:** one card each, all 18 lines.
 5. **For your reviewer:** legal basis; then how to keep it up to date, and notes.
-6. **CSV** with all columns: save as `ai-inventory.csv` if you can write files, otherwise a code block.
+6. **CSV** with all columns: save as `ai-inventory.csv` if you can write files (give the file name, not a path), otherwise a code block. Use the field file's status words; `gpai_flag` is "no" when a model is only used through an API. The CSV must say the same as the cards, including "(assumed)" and "data risk now".
 
-Write for a manager with no legal or AI background: everyday words, short sentences, terms explained in brackets on first use (provider, deployer, high-risk). In parts 1–3 no article numbers, "screening", "tier" or "sourcing". Write "plan for it", never "treat as high-risk now". For worker-scoring systems ask if workers' representatives were told. Output only the deliverable, with no narration.
+Write for a manager with no legal or AI background: everyday words, short sentences, terms explained in brackets on first use (provider, deployer, high-risk). In parts 1–3 no article numbers, "screening", "tier" or "sourcing". Art. 4 asks for measures that support AI literacy; do not call it mandatory training. Write "plan for it", never "treat as high-risk now". For worker-scoring systems ask if workers' representatives were told. Output only the deliverable, with no narration.
 
 ## Rules
 
@@ -1094,13 +1094,13 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 | **Who it affects and where** | {groups of people; countries} |
 | **Your role** | {Provider (you built it or sell it) / Deployer (you use someone else's tool) / both} |
 | **Decisions about people** | {none / helps a person decide / decides by itself} |
-| **Personal or sensitive data** | {none / personal / sensitive, which kind} |
+| **Personal or sensitive data** | {none / personal / sensitive, which kind: special category (GDPR Art. 9); say "likely" if not confirmed} |
 | **Data leaving the EU** | {yes, where / no} |
 | **EU AI Act level** | {label from the table above} — {article or annex point}, {High / Medium / Low} confidence |
 | **Model card** | {yes / no} |
 | **Controls in place** | {one line, or "None"} |
 | **Last reviewed** | {date / never} |
-| **Open follow-ups** | {at most three, most important first, each with who should do it; or "None"} |
+| **Open follow-ups** | {at most three, each with who should do it; "Name an owner" comes first if the owner is unknown; or "None"} |
 
 {Only for tools with a full record, add below the card:}
 

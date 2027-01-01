@@ -86,6 +86,14 @@ In the sidebar open **Plugins → Skills → Add → Upload from your computer**
 
 You get a report listing each AI system with its likely EU AI Act category, a confidence level and the article it rests on; the obligations that already apply and those that apply later; the top gaps; and next steps. If something essential is missing, the assistant asks first.
 
+## Your privacy
+
+**Governance Kit collects no information about you.** It is a set of text files: it has no server, account, analytics or tracking, and we never see your prompts, documents or reports unless you choose to send them, for example in a bug report.
+
+What you type goes to the AI assistant you choose (Claude, ChatGPT, Copilot, Gemini or another), under that provider's terms and your organisation's rules. Do not paste personal or confidential data unless you are allowed to. GitHub, which hosts the files, and third-party installers such as `npx skills` have their own privacy policies.
+
+The test cases in [`evals/`](evals/) are invented. They describe no real organisation and contain no customer or user data.
+
 ## Keeping it current
 
 Regulations change. Every reference file records its source and a `verified_on` date, and changes are tracked through a monthly check, a quarterly review and the [**Regulation changed**](https://github.com/MartinZ17/governance-kit/issues/new?template=regulation-changed.yml) issue form — if you notice something has changed, please report it. Download the latest release to stay up to date.

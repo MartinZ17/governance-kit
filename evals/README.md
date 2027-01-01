@@ -1,6 +1,8 @@
 # Evals
 
-Each skill has a folder of scenarios: a prompt and what a correct answer **must** and **must not** contain. All organisations are fictional.
+Each skill has a folder of scenarios: a prompt and what a correct answer **must** and **must not** contain.
+
+**The cases are not real.** Every organisation, person and situation is invented for testing. No case comes from a customer, a user or an employer, and none contains real data. Names of real products (such as an office assistant or a chatbot) appear only as everyday examples; a case says nothing about how those products actually work or whether they meet any law. New cases must follow the same rule.
 
 ## Running an eval (manual, for now)
 

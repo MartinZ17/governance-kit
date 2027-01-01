@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - New inventory fields: version, vendor country, sold to, approval status, data leaving the EU, vendor training on data, countries of affected people, model card, controls summary, open follow-ups; status "development".
 - `record-fields.yaml`: questions per field, question priority, places to look for unreported AI, and refresh triggers.
 - Eval scenarios inv-006 (insurer, ten systems), inv-007 (start-up provider) and inv-008 (hidden high-risk use); two-turn testing with `reply` and `must_first`.
+- README and DISCLAIMER: Governance Kit collects no user data; eval cases are fictional.
 
 ### Changed
 - Inventory report: "May be banned" and "data risk now" labels; long question lists per owner replaced by the questions asked up front and up to three follow-ups per system.

@@ -43,13 +43,13 @@
 | **Who it affects and where** | {groups of people; countries} |
 | **Your role** | {Provider (you built it or sell it) / Deployer (you use someone else's tool) / both} |
 | **Decisions about people** | {none / helps a person decide / decides by itself} |
-| **Personal or sensitive data** | {none / personal / sensitive, which kind} |
+| **Personal or sensitive data** | {none / personal / sensitive, which kind: special category (GDPR Art. 9); say "likely" if not confirmed} |
 | **Data leaving the EU** | {yes, where / no} |
 | **EU AI Act level** | {label from the table above} — {article or annex point}, {High / Medium / Low} confidence |
 | **Model card** | {yes / no} |
 | **Controls in place** | {one line, or "None"} |
 | **Last reviewed** | {date / never} |
-| **Open follow-ups** | {at most three, most important first, each with who should do it; or "None"} |
+| **Open follow-ups** | {at most three, each with who should do it; "Name an owner" comes first if the owner is unknown; or "None"} |
 
 {Only for tools with a full record, add below the card:}
 
