@@ -2,10 +2,11 @@ meta:
   title: AI system inventory — record fields and why each one is collected
   baseline: >
     Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744; NIST AI RMF 1.0 (NIST AI 100-1,
-    January 2023); ISO/IEC 42001:2023 (clause and control numbers only)
+    January 2023); Regulation (EU) 2016/679 (GDPR); ISO/IEC 42001:2023 (clause and control numbers only)
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf
     - https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf
   verified_on: 2026-12-06
@@ -17,6 +18,9 @@ meta:
     A.4.6. ISO is a paid standard: cite clause numbers, never its text; confirm against a licensed copy.
 
 framework_basis:
+  - framework: NIST AI RMF 1.0
+    ref: GOVERN 1.5
+    summary: Monitoring and periodic review are planned, with roles and a review frequency (refresh triggers).
   - framework: NIST AI RMF 1.0
     ref: GOVERN 1.6
     summary: Mechanisms exist to inventory AI systems, resourced according to the organisation's risk priorities.
@@ -54,6 +58,45 @@ control_status_values:
   Unknown: Not yet asked or not answered — becomes a question to the owner.
   Not needed: Does not apply to this system (say why in a few words).
 
+# The short record: the 18 facts every system gets, shown in the report as one card per system.
+# `from` lists the CSV columns behind each line. `ask` is the question to put to the user when the fact is
+# missing; lines without `ask` are worked out by the skill. One question can cover several systems.
+short_record:
+  - {line: 1, label: ID and name, from: [system_id, name], ask: "What do people call this tool, and what is the product name?"}
+  - {line: 2, label: Version, from: [version], ask: "Which version is in use, and when was the last major change?"}
+  - {line: 3, label: What it does, from: [intended_purpose], ask: "What is it used for here, in one or two sentences?"}
+  - {line: 4, label: Business owner, from: [business_owner], ask: "Who is responsible for each tool? A job title is enough; a name is optional."}
+  - {line: 5, label: Technical owner, from: [technical_owner], ask: "Who can change it or switch it off?"}
+  - {line: 6, label: Vendor and country, from: [vendor_product, vendor_country], ask: "Which vendor is it from, and in which country?"}
+  - {line: 7, label: Built or bought, from: [sourcing, sold_to, approval_status], ask: "Did you build it, buy it, or is it part of other software? Was it approved, or do staff use it on their own? Do you sell it to others, and where?"}
+  - {line: 8, label: Status, from: [lifecycle_status], ask: "Is it an idea, being built, being bought, in a pilot, in use or retired?"}
+  - {line: 9, label: Who it affects and where, from: [affected_persons, affected_location], ask: "Whose life or work do its results touch (customers, staff, job applicants, others), and in which countries?"}
+  - {line: 10, label: Your role, from: [ai_act_role]}
+  - {line: 11, label: Decisions about people, from: [decision_role], ask: "Does it decide something about a person by itself, help someone decide, or neither?"}
+  - {line: 12, label: Personal or sensitive data, from: [personal_data], ask: "Does personal data go in? Any health, biometric or other sensitive data?"}
+  - {line: 13, label: Data leaving the EU, from: [data_outside_eu], ask: "Does any of that data leave the EU, and to which country?"}
+  - {line: 14, label: EU AI Act level, from: [prohibited_flag, high_risk_flag, transparency_flag, screening_tier, confidence]}
+  - {line: 15, label: Model card, from: [model_card], ask: "Is there a model card or a similar short description of how the tool works and its limits?"}
+  - {line: 16, label: Controls in place, from: [controls_summary], ask: "What keeps it in check today: human review, logs, training, access limits, tests?"}
+  - {line: 17, label: Last reviewed, from: [last_reviewed], ask: "Has anyone formally reviewed it, and when?"}
+  - {line: 18, label: Open follow-ups, from: [open_followups]}
+
+# When a system also gets the full record (every field below).
+full_record_when:
+  - Any flag is Prohibited (possible), High-risk (likely) or Unclear.
+  - A missing fact could turn the flag into one of these. When in doubt, open the full record; never settle for Minimal.
+  - The user asks for the full record for every system, e.g. for an ISO/IEC 42001 audit.
+
+# What to ask first when many facts are missing.
+question_priority:
+  - Facts that could reveal a prohibited practice (Art. 5) or an Annex III use (Art. 6(2))
+  - Whether a system decides about people by itself, and who is affected
+  - Built or bought, and whether it is sold or offered to others (decides the role, Art. 3(3)-(4))
+  - Owner, asked once for all systems
+  - Personal data, and whether it leaves the EU (GDPR Chapter V)
+  - Status, vendor country, model card, controls and last review, asked once for all systems
+  - Version and technical owner, only if there is room; otherwise leave them as follow-ups
+
 # Each field: id, group, label, essential (must be filled or marked Unknown), why (with reference).
 fields:
   # --- A. Identification
@@ -74,7 +117,7 @@ fields:
     why: Risk tier depends on purpose, not technology (Art. 3(12), Art. 6(2)); MAP 1.1.
   - id: lifecycle_status
     group: Identification
-    label: Status (idea, procurement, pilot, production, retired)
+    label: Status (idea, development, procurement, pilot, production, retired)
     essential: true
     why: Planned and pilot systems count — obligations attach when the system is put into service; GOVERN 1.7.
   - id: first_in_service
@@ -84,6 +127,13 @@ fields:
     why: >
       Art. 111(2) — high-risk systems already in service before their application date are caught only
       after a significant design change (public-authority use: by 2030-08-02 at the latest).
+  - id: version
+    group: Identification
+    label: Version or release in use, and date of the last major change
+    essential: true
+    why: >
+      A substantial modification (Art. 3(23)) can make a deployer the provider of a high-risk system
+      (Art. 25(1)(b)); a significant design change can end the Art. 111(2) transition.
   - id: in_aims_scope
     group: Identification
     label: Inside the AI management system scope? yes / no / not decided
@@ -91,14 +141,19 @@ fields:
     why: ISO/IEC 42001 clause 4.3; the auditor samples records inside scope.
   - id: business_owner
     group: Identification
-    label: Accountable business owner (role, not only a name)
+    label: Accountable business owner (role; a name is optional)
     essential: true
     why: ISO/IEC 42001 A.3.2; someone must answer the follow-up questions.
   - id: technical_owner
     group: Identification
-    label: Technical or vendor contact
-    essential: false
+    label: Technical owner — who can change or stop it (role; vendor contact for bought tools)
+    essential: true
     why: ISO/IEC 42001 A.3.2.
+  - id: approval_status
+    group: Identification
+    label: Approved for use? yes / no / never asked
+    essential: true
+    why: Finds tools staff use on their own, often through personal accounts; GOVERN 1.6.
 
   # --- B. Sourcing and role
   - id: sourcing
@@ -109,8 +164,20 @@ fields:
   - id: vendor_product
     group: Sourcing and role
     label: Vendor and product, underlying model if known
-    essential: false
+    essential: true
     why: Vendor instructions for use and documentation (Art. 13, Art. 26(1)); ISO/IEC 42001 A.10; MAP 4.1.
+  - id: vendor_country
+    group: Sourcing and role
+    label: Vendor's country
+    essential: true
+    why: Points to possible transfers of personal data outside the EU (GDPR Chapter V).
+  - id: sold_to
+    group: Sourcing and role
+    label: Sold or offered to others — to whom and in which countries — or "own use only"
+    essential: true
+    why: >
+      Placing a system on the market under your own name makes you the provider (Art. 3(3)) and your
+      customers deployers (Art. 3(4)).
   - id: ai_act_role
     group: Sourcing and role
     label: Organisation's role — provider / deployer / both / other — with article
@@ -145,6 +212,11 @@ fields:
     label: Who is affected — customers, employees, applicants, students, citizens, children or other vulnerable groups
     essential: true
     why: Annex III areas and Art. 27 FRIA depend on who is affected; MAP 1.1.
+  - id: affected_location
+    group: Use and impact
+    label: Countries where the affected people are
+    essential: true
+    why: Territorial scope (Art. 2(1)); tells which national rules also need checking.
   - id: decision_role
     group: Use and impact
     label: Role in decisions about people — none / supports a human decision / decides automatically
@@ -167,6 +239,16 @@ fields:
     label: Personal data — none / personal / special category (GDPR Art. 9)
     essential: true
     why: DPIA (GDPR Art. 35, linked by AI Act Art. 26(9)).
+  - id: data_outside_eu
+    group: Data
+    label: Does personal data leave the EU/EEA? yes (where) / no
+    essential: true
+    why: Transfers to third countries need a legal basis (GDPR Chapter V, Art. 44-49).
+  - id: vendor_trains_on_data
+    group: Data
+    label: May the vendor use your data to train its models? yes / no, and where that is agreed
+    essential: false
+    why: A processor may act only on documented instructions (GDPR Art. 28(3)(a)). Free accounts are the usual gap.
   - id: outputs
     group: Data
     label: Output type — score, ranking, classification, recommendation, generated text/image/audio/video, decision
@@ -215,6 +297,19 @@ fields:
     why: The inventory is built from incomplete facts; the confidence says how much to rely on the flag.
 
   # --- F. Controls and evidence
+  - id: model_card
+    group: Controls and evidence
+    label: Model card or similar short system description exists? yes / no
+    essential: true
+    why: >
+      The AI Act does not use the term "model card". For high-risk systems the nearest duties are the
+      provider's technical documentation (Art. 11) and instructions for use (Art. 13). For other systems
+      a model card is good practice. "No" becomes a follow-up.
+  - id: controls_summary
+    group: Controls and evidence
+    label: Controls in place today, in one line
+    essential: true
+    why: Quick view for every system; the fields below hold the detail for the full record. GOVERN 1.6.
   - id: human_oversight
     group: Controls and evidence
     label: Named human oversight (who can override or stop it)
@@ -255,6 +350,11 @@ fields:
     label: Date recorded / last reviewed, and next review
     essential: true
     why: GOVERN 1.6 — the inventory has to be maintained, not built once.
+  - id: open_followups
+    group: Controls and evidence
+    label: Open follow-ups — at most three, most important first, each with who should do it
+    essential: true
+    why: Keeps the next step visible; GOVERN 1.5.
 
 discovery_prompts:
   notes: Places where AI is commonly missed in a first inventory. Ask about each that fits the organisation.
@@ -269,3 +369,20 @@ discovery_prompts:
     - Security and facilities — CCTV analytics, access control, biometric time clocks
     - Models built by analysts or data scientists — notebooks and scoring scripts in production use
     - Pilots, proofs of concept and tools under procurement
+
+# Where to look for systems nobody reported. Offer these as next steps; never add unconfirmed systems.
+discovery_sources:
+  - {where: Contracts and software purchases, look_for: Suppliers or product descriptions that mention AI}
+  - {where: Settings of software already in use, look_for: Assistant, prediction or scoring features that were switched on}
+  - {where: Department heads, look_for: "Tools their teams use, free ones included (send the intake form)"}
+  - {where: Expense claims and card payments, look_for: Subscriptions to AI services bought outside procurement}
+  - {where: Developers and analysts, look_for: Internal tools that call a model through an API, and self-hosted models}
+  - {where: Job adverts and internal channels, look_for: AI tools that teams mention by name}
+
+# When to update the inventory (GOVERN 1.5, 1.6). Intervals are Governance Kit suggestions, not legal deadlines.
+refresh_triggers:
+  - Every three months, go through all records
+  - Before signing for software that contains AI
+  - After an incident involving an AI system
+  - When an owner leaves or changes job
+  - When a system gets a new version, purpose or group of affected people

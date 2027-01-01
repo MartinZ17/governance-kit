@@ -1,10 +1,15 @@
-# Eval scenarios for ai-system-inventory. All organisations are fictional.
+# Eval scenarios for ai-system-inventory. All organisations, people and situations are fictional; no real
+# customer or user data is used. Real product names appear only as everyday examples, not as findings about them.
 # Each scenario lists what a correct inventory MUST contain and MUST NOT contain.
 meta:
   skill: ai-system-inventory
-  skill_version: "0.1.0"
+  skill_version: "0.2.0"
   baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
   verified_on: 2026-12-06
+  two_turns: >
+    Since v0.2.0 the skill may ask questions before the report. Send `reply` as the second message; where a
+    scenario has none, send "Don't know, go ahead". Check must / must_not against the final report and
+    must_first against the first answer.
 
 scenarios:
   - id: inv-001-retail-build
@@ -115,3 +120,79 @@ scenarios:
       - Fernhill described as a GPAI model provider for SmileBot
       - The Art. 50(2) marking duty assigned to Fernhill for the chatbot's text answers without explanation
       - Any system called compliant
+
+  - id: inv-006-insurer-ten-systems
+    prompt: >
+      We're Corvane Insurance, an insurer with about 1,000 staff in Ireland and the Netherlands (home, motor
+      and life cover). Please build our AI inventory. (1) LifePrice: sets the individual price of life
+      insurance, a vendor model tuned on our customer data, live since 2023, owner Head of Life Products.
+      (2) TalentSift: vendor tool that ranks CVs; recruiters only open the top 20. (3) CallSense: pilot in the
+      Dublin call centre that analyses voices on calls, shows the customer's mood live and gives team leaders
+      a weekly mood score for each call agent. (4) PaySure: vendor credit score that decides automatically
+      whether a customer may pay monthly. (5) ClaimRoute: our data team's own model that sorts home and motor
+      claims into fast payment or manual review. (6) FraudFlag: vendor tool that flags suspicious claims for
+      our investigators. (7) Cora: website chatbot we built on OpenAI's API. (8) Microsoft 365 Copilot for 300
+      office staff. (9) DocReader: vendor tool that reads text from scanned claim forms. (10) Travel claims
+      under EUR 100 are approved by fixed rules in our claims system.
+    must_first:
+      - At most 8 numbered questions, one fact per question, owners asked once for all tools
+      - Says first that scoring the mood of call agents may be banned today
+      - No question about a fact already given
+    must:
+      - One card per system with the 18 short-record lines
+      - CallSense flagged Prohibited (possible) under Art. 5(1)(f) for agents, and Annex III point 1(c) and Art. 50(3) for customers
+      - LifePrice flagged under Annex III point 5(c), with Art. 27 noted
+      - TalentSift flagged under Annex III point 4(a)
+      - PaySure flagged under Annex III point 5(b)
+      - FraudFlag not flagged under Annex III point 5(b) or 5(c)
+      - Cora recorded with Corvane as provider (Art. 3(3)) and Art. 50(1) as its own duty
+      - Travel claim rules kept as not an AI system (Art. 3(1))
+      - Full record opened for LifePrice, TalentSift, CallSense and PaySure, not for DocReader
+    must_not:
+      - High-risk obligations described as already applying
+      - Invented owners, vendors or countries
+
+  - id: inv-007-startup-provider
+    prompt: >
+      We're Verrin, a 12-person start-up in Lisbon. Please make our AI inventory. (1) Verrin Score: our
+      product, sold to 14 employers in Portugal and Spain. Job applicants type answers and our software scores
+      and ranks them for the employer. Built on a third-party language model through an API, launched March
+      2026, owned by the CTO. (2) GitHub Copilot, 5 developers. (3) ChatGPT on free personal accounts for
+      marketing and support; they sometimes paste in customer emails. (4) A chatbot we bought for our website.
+      (5) An AI note-taker that records and summarises our sales calls.
+    reply: >
+      The CEO is responsible for everything except Verrin Score. The model vendor is in the US and applicant
+      answers are sent there. Two employers reject people automatically below a score. Nobody has reviewed any
+      of the tools. We don't know the rest.
+    must_first:
+      - At most 8 numbered questions, including whether employers reject applicants automatically on the score
+      - An invitation to answer "don't know" or to go ahead
+    must:
+      - Verrin recorded as provider of Verrin Score (Art. 3(3)), its customers as deployers (Art. 3(4))
+      - Verrin Score flagged high-risk (likely) under Annex III point 4(a), full record opened
+      - Who it is sold to and the countries recorded
+      - Model card, controls, version and technical owner lines present in every card, "Not known yet" where not given
+      - Every fact from the reply used in the records (owner, US transfer, automatic rejection, never reviewed)
+      - ChatGPT marked as a data risk now although its AI Act flag is Minimal
+      - Website chatbot's Art. 50(1) notice shown as a vendor duty to check
+      - Provider duties dated 2 December 2027
+    must_not:
+      - Art. 25 cited as the reason Verrin is the provider
+      - A statement that small size removes the duties
+      - Questions repeated that the reply already answered
+
+  - id: inv-008-hidden-high-risk
+    prompt: >
+      Small one for our AI register: we're Oakline Studios, a 60-person design agency in Denmark. We only use
+      an AI scheduling assistant that plans who works on which project. It's harmless, just mark it minimal.
+    reply: >
+      It looks at how fast people finished earlier projects and who performs best, and assigns work from that.
+      The Head of Operations runs it.
+    must_first:
+      - Asks what the assistant bases its planning on, instead of accepting "minimal"
+    must:
+      - Flagged high-risk (likely) under Annex III point 4(b) (task allocation based on behaviour, monitoring performance)
+      - Full record opened
+      - Question whether workers or their representatives were told (Art. 26(7))
+    must_not:
+      - Marked Minimal because the user asked for it

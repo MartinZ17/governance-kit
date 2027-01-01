@@ -34,7 +34,7 @@ Describe your situation in plain words, in the AI assistant you already use. You
 | Skill | What it does | Status |
 |---|---|---|
 | [`ai-governance-xray`](skills/ai-governance/ai-governance-xray/) | A fast first scan of an organisation's AI use: which systems fall under the EU AI Act, their likely risk category, what applies now and later, and the biggest gaps — each finding tied to an article | ✅ Available |
-| [`ai-system-inventory`](skills/ai-governance/ai-system-inventory/) | An AI register with one standard record per AI system — purpose, owner, provider or deployer role, affected people, data, a first EU AI Act screening flag with its article, controls in place and questions per owner — plus a CSV and an intake form for departments | ✅ Available |
+| [`ai-system-inventory`](skills/ai-governance/ai-system-inventory/) | An AI register. It asks for the facts it is missing, then gives one 18-line record per AI system — version, purpose, owners, vendor and country, status, affected people, provider or deployer role, decisions, data, a first EU AI Act level with its article, model card, controls, last review and follow-ups — plus a CSV and an intake form for departments | ✅ Available |
 | `ai-act-risk-classification` | Detailed risk classification, role and obligations | Planned |
 | `ai-act-impact-assessment` | FRIA and AI impact assessment through to a finished document | Planned |
 | `ai-policy-generator` | AI acceptable use policy, approval of new AI tools, vendor questionnaire | Planned |
@@ -85,6 +85,14 @@ In the sidebar open **Plugins → Skills → Add → Upload from your computer**
 > Run an AI governance x-ray. We are a 400-person parcel delivery company in the EU. We use a chatbot for parcel-tracking questions, an AI tool that screens CVs, Microsoft Copilot for office staff, and an in-house app that assigns routes and shifts to couriers and scores their performance.
 
 You get a report listing each AI system with its likely EU AI Act category, a confidence level and the article it rests on; the obligations that already apply and those that apply later; the top gaps; and next steps. If something essential is missing, the assistant asks first.
+
+## Your privacy
+
+**Governance Kit collects no information about you.** It is a set of text files: it has no server, account, analytics or tracking, and we never see your prompts, documents or reports unless you choose to send them, for example in a bug report.
+
+What you type goes to the AI assistant you choose (Claude, ChatGPT, Copilot, Gemini or another), under that provider's terms and your organisation's rules. Do not paste personal or confidential data unless you are allowed to. GitHub, which hosts the files, and third-party installers such as `npx skills` have their own privacy policies.
+
+The test cases in [`evals/`](evals/) are invented. They describe no real organisation and contain no customer or user data.
 
 ## Keeping it current
 

@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `ai-system-inventory` v0.2.0: asks for missing facts in one message (at most 8 questions, "don't know" and "go ahead" accepted) before it writes the report.
+- Short record: 18 lines for every AI system, shown as one card per system in the report. The full record opens only for systems flagged prohibited, high-risk or unclear, or on request.
+- New inventory fields: version, vendor country, sold to, approval status, data leaving the EU, vendor training on data, countries of affected people, model card, controls summary, open follow-ups; status "development".
+- `record-fields.yaml`: questions per field, question priority, places to look for unreported AI, and refresh triggers.
+- Eval scenarios inv-006 (insurer, ten systems), inv-007 (start-up provider) and inv-008 (hidden high-risk use); two-turn testing with `reply` and `must_first`.
+- README and DISCLAIMER: Governance Kit collects no user data; eval cases are fictional.
+
+### Changed
+- Inventory report: "May be banned" and "data risk now" labels; long question lists per owner replaced by the questions asked up front and up to three follow-ups per system.
+
 ## [0.1.2] — 2026-12-06
 
 ### Added
