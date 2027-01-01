@@ -72,10 +72,12 @@ practices:
     signals: ["live facial recognition in public spaces by police"]
 
   - id: intimate-imagery-csam
-    article: Art. 5 (point added by Regulation (EU) 2026/1744 — verify point reference in the consolidated text)
+    article: Art. 5(1)(ba) and 5(1)(bb), with Art. 5(1a) and 5(1b) (added by Regulation (EU) 2026/1744; references checked 2027-01-01)
     applies_from: 2026-12-02
     summary: >
       Placing on the market, putting into service or using AI systems that generate or manipulate
-      non-consensual intimate imagery of identifiable people ("nudification") or child sexual abuse
-      material.
+      realistic intimate imagery of identifiable people without their explicit consent (point (ba)) or child
+      sexual abuse material (point (bb)). Providers are caught where this is the intended purpose, or a
+      foreseeable and reproducible result without adequate safeguards; deployers where they use the system
+      for that purpose (Art. 5(1a)).
     signals: ["image generators without safeguards against intimate deepfakes"]

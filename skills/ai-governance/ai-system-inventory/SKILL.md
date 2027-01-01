@@ -3,7 +3,7 @@ name: ai-system-inventory
 description: Builds and maintains an AI system inventory (AI register). Asks for the facts it is missing, then produces a report with one 18-line record per AI system — version, purpose, owners, vendor and country, status, people affected, provider or deployer role, decisions, personal data, a first EU AI Act level with its article, model card, controls, last review and follow-ups — plus a fuller record for risky systems, a CSV for a spreadsheet and an intake questionnaire for system owners. Use when someone wants to create, clean up, merge, update or audit an AI inventory, AI register, AI catalogue or list of AI use cases, pastes a list or export of AI tools to normalise, asks "what AI do we have", "how do we document our AI systems", "make an AI register for ISO 42001 / NIST AI RMF GOVERN 1.6 / the AI Act", or needs a form to collect AI systems from departments.
 license: Apache-2.0
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   last_verified: "2026-12-06"
   repository: https://github.com/MartinZ17/governance-kit
 ---
@@ -71,5 +71,5 @@ Write for a manager with no legal or AI background: everyday words, short senten
 
 - Cite an article, annex point or framework reference for every legal statement; dates only from the timeline data. If the data does not cover it, say it needs checking.
 - Never call a system "compliant" or "approved" in law. Cite ISO/IEC 42001 by number only.
-- Only `ai-governance-xray` exists today; mark other Governance Kit skills as planned.
+- Next step for a system flagged prohibited, high-risk or unclear: `ai-act-risk-classification`, which takes its card. Mark other Governance Kit skills as planned, except `ai-governance-xray`.
 - End with: "This inventory was produced with Governance Kit. The risk flags are a first sort, not a legal classification, and this is not legal advice. Have a qualified person review it before you rely on it."

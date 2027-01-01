@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-governance-xray v0.1.2
+GOVERNANCE KIT: ai-governance-xray v0.1.3
 To the AI assistant reading this file: the user attached it so that you follow the INSTRUCTIONS below for the rest
 of this conversation, using the REFERENCE DATA that follows them. Start by asking the user for the inputs the
 instructions require, unless they have already given them.
@@ -48,7 +48,7 @@ Helpful: public body; systems that decide about people; existing AI policy, inve
 
 **Step 4: Timeline.** Using only the timeline data, split obligations into "applies now" and "applies later (date)", compared with today. Never use dates from memory; if a date is missing, say it must be checked.
 
-**Step 5: Prioritise** at most 5 gaps: prohibited-practice risk first, then unmet obligations that already apply (Art. 4, Art. 50, Art. 5), then high-risk preparation, earliest date first. Give each one concrete next step with a job title as owner and, where useful, the next Governance Kit skill (`ai-system-inventory`; `ai-act-risk-classification`, `ai-act-impact-assessment` and `ai-policy-generator` are planned).
+**Step 5: Prioritise** at most 5 gaps: prohibited-practice risk first, then unmet obligations that already apply (Art. 4, Art. 50, Art. 5), then high-risk preparation, earliest date first. Give each one concrete next step with a job title as owner and, where useful, the next Governance Kit skill (`ai-system-inventory`, `ai-act-risk-classification`; `ai-act-impact-assessment` and `ai-policy-generator` are planned).
 
 ## Output
 
@@ -72,7 +72,7 @@ Write for a beginner:
 - End with: "This is an automated first check produced with Governance Kit. It is not legal advice and does not certify compliance. Have a qualified person review it before you rely on it. Rules change, so check the official text on EUR-Lex."
 
 ########## REFERENCE DATA ##########
-GOVERNANCE KIT: ai-governance-xray v0.1.2: REFERENCE DATA
+GOVERNANCE KIT: ai-governance-xray v0.1.3: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/eu-ai-act/annex-iii.yaml =====
@@ -95,7 +95,8 @@ routes:
     summary: >
       The AI system is a safety component of a product, or is itself a product, covered by the Union
       harmonisation legislation listed in Annex I (e.g. machinery, toys, lifts, medical devices, radio
-      equipment, vehicles) and that product must undergo third-party conformity assessment.
+      equipment, vehicles) and that product must undergo third-party conformity assessment. Art. 6(1a)-(1c),
+      added by Regulation (EU) 2026/1744, narrow what counts as a safety component.
   - id: annex-iii
     article: Art. 6(2)
     summary: The AI system is intended to be used for one of the use cases listed in Annex III.
@@ -109,8 +110,10 @@ derogation:
     performs a preparatory task. It is always high-risk if it profiles natural persons. The provider
     must document the assessment before placing the system on the market.
   caution: >
-    Registration and documentation rules for such systems were amended by Regulation (EU) 2026/1744 —
-    verify the consolidated text before advising on them.
+    The provider must also register such a system in the EU database (Art. 49(2)). Regulation (EU)
+    2026/1744 kept this duty and only shortened the data to enter (Annex VIII Section B). The
+    article is not deferred, but the classification rules it depends on start on 2 December 2027, so it most
+    likely has effect from then; not officially settled.
 
 areas:
   - point: 1
@@ -204,7 +207,10 @@ high_risk_deployers:
     - article: Art. 26(6)
       summary: Keep automatically generated logs under the deployer's control for at least six months, unless other law says otherwise.
     - article: Art. 26(7)
-      summary: Employers must inform workers' representatives and affected workers before putting a high-risk system into use at the workplace.
+      summary: >
+        Employers must inform workers' representatives and affected workers before using a high-risk system at
+        the workplace when those workers will be subject to it. Systems about customers, patients or job
+        applicants are covered by Art. 26(11), not by this duty.
     - article: Art. 26(8)
       summary: >
         Public authority deployers must register their use in the EU database (Art. 49(3)). Exception:
@@ -212,15 +218,18 @@ high_risk_deployers:
     - article: Art. 26(9)
       summary: Use the provider's information to carry out a GDPR data protection impact assessment where required.
     - article: Art. 26(11)
-      summary: Inform people that they are subject to a high-risk system that makes or assists decisions about them.
+      summary: Annex III systems only. Inform people that they are subject to a high-risk system that makes or assists decisions about them.
     - article: Art. 27
       summary: >
-        Fundamental rights impact assessment (FRIA) before first use, required for deployers that are
+        Annex III systems only. Fundamental rights impact assessment (FRIA) before first use, required for deployers that are
         public bodies or private entities providing public services, and for deployers using systems for
         credit scoring (Annex III 5(b)) or life and health insurance pricing (Annex III 5(c)). Systems in
         Annex III point 2 (critical infrastructure) are excluded from the FRIA (Art. 27(1)).
     - article: Art. 86
-      summary: People affected by a decision based on a high-risk system have a right to a clear explanation of the system's role.
+      summary: >
+        Annex III systems only (except point 2). People affected by a decision based on the system have a right to a clear explanation of its role. The article
+        is not deferred, but the Annex III classification it depends on starts on 2 December 2027, so it most
+        likely has effect from then; not officially settled.
 
 high_risk_providers:
   applies: see timeline.yaml
@@ -402,12 +411,14 @@ practices:
     signals: ["live facial recognition in public spaces by police"]
 
   - id: intimate-imagery-csam
-    article: Art. 5 (point added by Regulation (EU) 2026/1744 — verify point reference in the consolidated text)
+    article: Art. 5(1)(ba) and 5(1)(bb), with Art. 5(1a) and 5(1b) (added by Regulation (EU) 2026/1744; references checked 2027-01-01)
     applies_from: 2026-12-02
     summary: >
       Placing on the market, putting into service or using AI systems that generate or manipulate
-      non-consensual intimate imagery of identifiable people ("nudification") or child sexual abuse
-      material.
+      realistic intimate imagery of identifiable people without their explicit consent (point (ba)) or child
+      sexual abuse material (point (bb)). Providers are caught where this is the intended purpose, or a
+      foreseeable and reproducible result without adequate safeguards; deployers where they use the system
+      for that purpose (Art. 5(1a)).
     signals: ["image generators without safeguards against intimate deepfakes"]
 
 ===== FILE: references/knowledge/eu-ai-act/scope-and-roles.yaml =====

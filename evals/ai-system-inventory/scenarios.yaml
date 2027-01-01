@@ -3,7 +3,7 @@
 # Each scenario lists what a correct inventory MUST contain and MUST NOT contain.
 meta:
   skill: ai-system-inventory
-  skill_version: "0.2.0"
+  skill_version: "0.2.1"
   baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
   verified_on: 2026-12-06
   two_turns: >

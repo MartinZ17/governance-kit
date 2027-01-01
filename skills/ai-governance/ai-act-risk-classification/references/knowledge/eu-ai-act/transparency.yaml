@@ -1,0 +1,54 @@
+meta:
+  title: EU AI Act — transparency obligations for certain AI systems (Article 50)
+  baseline: Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
+  source:
+    - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+  verified_on: 2026-12-05
+  notes: >
+    Own summaries. Applies from 2 August 2026 (Art. 50(2) transition for generative systems placed on
+    the market before that date ends 2 December 2026). Applies independently of high-risk status.
+    The Commission published guidelines on Article 50 (July 2026) and a voluntary code of practice on
+    marking AI-generated content (June 2026).
+
+duties:
+  - id: ai-interaction
+    article: Art. 50(1)
+    who: provider
+    summary: >
+      AI systems that interact directly with people must be designed so that people are informed they
+      are interacting with an AI system, unless that is obvious to a reasonably well-informed person.
+    examples: ["customer service chatbots", "voice assistants", "AI sales agents"]
+
+  - id: synthetic-content-marking
+    article: Art. 50(2)
+    who: provider
+    summary: >
+      Providers of systems that generate synthetic audio, image, video or text must ensure outputs are
+      marked in a machine-readable format and detectable as artificially generated or manipulated.
+      Assistive editing functions that do not substantially alter the input are excluded.
+    examples: ["image generators", "text generators", "voice cloning"]
+
+  - id: emotion-biometric-disclosure
+    article: Art. 50(3)
+    who: deployer
+    summary: >
+      Deployers of emotion recognition or biometric categorisation systems must inform the people
+      exposed to them (and process personal data in line with GDPR).
+    note: Emotion recognition at work or in education is prohibited unless for medical or safety reasons (Art. 5(1)(f)).
+
+  - id: deepfakes-and-public-interest-text
+    article: Art. 50(4)
+    who: deployer
+    summary: >
+      Deployers who generate or manipulate deep fake image, audio or video must disclose that it is
+      artificially generated or manipulated (lighter rules for evidently artistic, creative or satirical
+      work). Deployers publishing AI-generated or manipulated text to inform the public on matters of
+      public interest must disclose it, unless it has undergone human review or editorial control with
+      a person holding editorial responsibility.
+    examples: ["AI-generated marketing videos with realistic people", "AI-written public announcements"]
+
+  - id: timing
+    article: Art. 50(5)
+    who: provider and deployer
+    summary: Information must be given clearly and at the latest at the first interaction or exposure, and be accessible.

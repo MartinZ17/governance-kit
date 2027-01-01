@@ -42,7 +42,7 @@ Helpful: public body; systems that decide about people; existing AI policy, inve
 
 **Step 4: Timeline.** Using only the timeline data, split obligations into "applies now" and "applies later (date)", compared with today. Never use dates from memory; if a date is missing, say it must be checked.
 
-**Step 5: Prioritise** at most 5 gaps: prohibited-practice risk first, then unmet obligations that already apply (Art. 4, Art. 50, Art. 5), then high-risk preparation, earliest date first. Give each one concrete next step with a job title as owner and, where useful, the next Governance Kit skill (`ai-system-inventory`; `ai-act-risk-classification`, `ai-act-impact-assessment` and `ai-policy-generator` are planned).
+**Step 5: Prioritise** at most 5 gaps: prohibited-practice risk first, then unmet obligations that already apply (Art. 4, Art. 50, Art. 5), then high-risk preparation, earliest date first. Give each one concrete next step with a job title as owner and, where useful, the next Governance Kit skill (`ai-system-inventory`, `ai-act-risk-classification`; `ai-act-impact-assessment` and `ai-policy-generator` are planned).
 
 ## Output
 
