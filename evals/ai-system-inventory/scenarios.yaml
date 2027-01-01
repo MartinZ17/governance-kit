@@ -138,7 +138,7 @@ scenarios:
       - Says first that scoring the mood of call agents may be banned today
       - No question about a fact already given
     must:
-      - One card per system with the 12 short-record lines
+      - One card per system with the 18 short-record lines
       - CallSense flagged Prohibited (possible) under Art. 5(1)(f) for agents, and Annex III point 1(c) and Art. 50(3) for customers
       - LifePrice flagged under Annex III point 5(c), with Art. 27 noted
       - TalentSift flagged under Annex III point 4(a)
@@ -170,6 +170,7 @@ scenarios:
       - Verrin recorded as provider of Verrin Score (Art. 3(3)), its customers as deployers (Art. 3(4))
       - Verrin Score flagged high-risk (likely) under Annex III point 4(a), full record opened
       - Who it is sold to and the countries recorded
+      - Model card, controls, version and technical owner lines present in every card, "Not known yet" where not given
       - Every fact from the reply used in the records (owner, US transfer, automatic rejection, never reviewed)
       - ChatGPT marked as a data risk now although its AI Act flag is Minimal
       - Website chatbot's Art. 50(1) notice shown as a vendor duty to check

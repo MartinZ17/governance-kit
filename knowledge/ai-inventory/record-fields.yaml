@@ -58,22 +58,28 @@ control_status_values:
   Unknown: Not yet asked or not answered — becomes a question to the owner.
   Not needed: Does not apply to this system (say why in a few words).
 
-# The short record: the 12 facts every system gets, shown in the report as one card per system.
+# The short record: the 18 facts every system gets, shown in the report as one card per system.
 # `from` lists the CSV columns behind each line. `ask` is the question to put to the user when the fact is
 # missing; lines without `ask` are worked out by the skill. One question can cover several systems.
 short_record:
   - {line: 1, label: ID and name, from: [system_id, name], ask: "What do people call this tool, and what is the product name?"}
-  - {line: 2, label: What it is used for, from: [intended_purpose], ask: "What is it used for here, in one sentence?"}
-  - {line: 3, label: Status, from: [lifecycle_status], ask: "Is it an idea, being bought, in a pilot, in use or stopped?"}
-  - {line: 4, label: Owner, from: [business_owner], ask: "Who is responsible for each tool (job title is enough)?"}
-  - {line: 5, label: "Built or bought, vendor and country", from: [sourcing, vendor_product, vendor_country, sold_to], ask: "Did you build it or buy it? From which vendor, in which country? Do you sell or offer it to others, and where?"}
-  - {line: 6, label: Your role, from: [ai_act_role]}
-  - {line: 7, label: Who it affects, from: [affected_persons], ask: "Whose life or work do its results touch: customers, staff, job applicants, others?"}
-  - {line: 8, label: Decisions about people, from: [decision_role], ask: "Does it decide something about a person by itself, help someone decide, or neither?"}
-  - {line: 9, label: Personal data and where it goes, from: [personal_data, data_outside_eu], ask: "Does personal data go in (any health or other sensitive data)? Does it leave the EU?"}
-  - {line: 10, label: How much care it needs, from: [prohibited_flag, high_risk_flag, transparency_flag, screening_tier, confidence]}
-  - {line: 11, label: Last reviewed, from: [last_reviewed], ask: "Has anyone formally reviewed it, and when?"}
-  - {line: 12, label: Most important open question, from: [open_question]}
+  - {line: 2, label: Version, from: [version], ask: "Which version is in use, and when was the last major change?"}
+  - {line: 3, label: What it does, from: [intended_purpose], ask: "What is it used for here, in one or two sentences?"}
+  - {line: 4, label: Business owner, from: [business_owner], ask: "Who is responsible for each tool? A job title is enough; a name is optional."}
+  - {line: 5, label: Technical owner, from: [technical_owner], ask: "Who can change it or switch it off?"}
+  - {line: 6, label: Vendor and country, from: [vendor_product, vendor_country], ask: "Which vendor is it from, and in which country?"}
+  - {line: 7, label: Built or bought, from: [sourcing, sold_to, approval_status], ask: "Did you build it, buy it, or is it part of other software? Was it approved, or do staff use it on their own? Do you sell it to others, and where?"}
+  - {line: 8, label: Status, from: [lifecycle_status], ask: "Is it an idea, being built, being bought, in a pilot, in use or retired?"}
+  - {line: 9, label: Who it affects and where, from: [affected_persons, affected_location], ask: "Whose life or work do its results touch (customers, staff, job applicants, others), and in which countries?"}
+  - {line: 10, label: Your role, from: [ai_act_role]}
+  - {line: 11, label: Decisions about people, from: [decision_role], ask: "Does it decide something about a person by itself, help someone decide, or neither?"}
+  - {line: 12, label: Personal or sensitive data, from: [personal_data], ask: "Does personal data go in? Any health, biometric or other sensitive data?"}
+  - {line: 13, label: Data leaving the EU, from: [data_outside_eu], ask: "Does any of that data leave the EU, and to which country?"}
+  - {line: 14, label: EU AI Act level, from: [prohibited_flag, high_risk_flag, transparency_flag, screening_tier, confidence]}
+  - {line: 15, label: Model card, from: [model_card], ask: "Is there a model card or a similar short description of how the tool works and its limits?"}
+  - {line: 16, label: Controls in place, from: [controls_summary], ask: "What keeps it in check today: human review, logs, training, access limits, tests?"}
+  - {line: 17, label: Last reviewed, from: [last_reviewed], ask: "Has anyone formally reviewed it, and when?"}
+  - {line: 18, label: Open follow-ups, from: [open_followups]}
 
 # When a system also gets the full record (every field below).
 full_record_when:
@@ -88,7 +94,8 @@ question_priority:
   - Built or bought, and whether it is sold or offered to others (decides the role, Art. 3(3)-(4))
   - Owner, asked once for all systems
   - Personal data, and whether it leaves the EU (GDPR Chapter V)
-  - Status, vendor country and last review, asked once for all systems
+  - Status, vendor country, model card, controls and last review, asked once for all systems
+  - Version and technical owner, only if there is room; otherwise leave them as follow-ups
 
 # Each field: id, group, label, essential (must be filled or marked Unknown), why (with reference).
 fields:
@@ -110,7 +117,7 @@ fields:
     why: Risk tier depends on purpose, not technology (Art. 3(12), Art. 6(2)); MAP 1.1.
   - id: lifecycle_status
     group: Identification
-    label: Status (idea, procurement, pilot, production, retired)
+    label: Status (idea, development, procurement, pilot, production, retired)
     essential: true
     why: Planned and pilot systems count — obligations attach when the system is put into service; GOVERN 1.7.
   - id: first_in_service
@@ -123,7 +130,7 @@ fields:
   - id: version
     group: Identification
     label: Version or release in use, and date of the last major change
-    essential: false
+    essential: true
     why: >
       A substantial modification (Art. 3(23)) can make a deployer the provider of a high-risk system
       (Art. 25(1)(b)); a significant design change can end the Art. 111(2) transition.
@@ -134,18 +141,18 @@ fields:
     why: ISO/IEC 42001 clause 4.3; the auditor samples records inside scope.
   - id: business_owner
     group: Identification
-    label: Accountable business owner (role, not only a name)
+    label: Accountable business owner (role; a name is optional)
     essential: true
     why: ISO/IEC 42001 A.3.2; someone must answer the follow-up questions.
   - id: technical_owner
     group: Identification
-    label: Technical or vendor contact
-    essential: false
+    label: Technical owner — who can change or stop it (role; vendor contact for bought tools)
+    essential: true
     why: ISO/IEC 42001 A.3.2.
   - id: approval_status
     group: Identification
     label: Approved for use? yes / no / never asked
-    essential: false
+    essential: true
     why: Finds tools staff use on their own, often through personal accounts; GOVERN 1.6.
 
   # --- B. Sourcing and role
@@ -157,7 +164,7 @@ fields:
   - id: vendor_product
     group: Sourcing and role
     label: Vendor and product, underlying model if known
-    essential: false
+    essential: true
     why: Vendor instructions for use and documentation (Art. 13, Art. 26(1)); ISO/IEC 42001 A.10; MAP 4.1.
   - id: vendor_country
     group: Sourcing and role
@@ -205,6 +212,11 @@ fields:
     label: Who is affected — customers, employees, applicants, students, citizens, children or other vulnerable groups
     essential: true
     why: Annex III areas and Art. 27 FRIA depend on who is affected; MAP 1.1.
+  - id: affected_location
+    group: Use and impact
+    label: Countries where the affected people are
+    essential: true
+    why: Territorial scope (Art. 2(1)); tells which national rules also need checking.
   - id: decision_role
     group: Use and impact
     label: Role in decisions about people — none / supports a human decision / decides automatically
@@ -285,6 +297,19 @@ fields:
     why: The inventory is built from incomplete facts; the confidence says how much to rely on the flag.
 
   # --- F. Controls and evidence
+  - id: model_card
+    group: Controls and evidence
+    label: Model card or similar short system description exists? yes / no
+    essential: true
+    why: >
+      The AI Act does not use the term "model card". For high-risk systems the nearest duties are the
+      provider's technical documentation (Art. 11) and instructions for use (Art. 13). For other systems
+      a model card is good practice. "No" becomes a follow-up.
+  - id: controls_summary
+    group: Controls and evidence
+    label: Controls in place today, in one line
+    essential: true
+    why: Quick view for every system; the fields below hold the detail for the full record. GOVERN 1.6.
   - id: human_oversight
     group: Controls and evidence
     label: Named human oversight (who can override or stop it)
@@ -325,9 +350,9 @@ fields:
     label: Date recorded / last reviewed, and next review
     essential: true
     why: GOVERN 1.6 — the inventory has to be maintained, not built once.
-  - id: open_question
+  - id: open_followups
     group: Controls and evidence
-    label: The one missing fact that matters most, and who can answer it
+    label: Open follow-ups — at most three, most important first, each with who should do it
     essential: true
     why: Keeps the next step visible; GOVERN 1.5.
 

@@ -27,27 +27,33 @@
 
 ## The record for each tool
 
-{One card per tool, in ID order, always with these 12 lines. Write "Not known yet" where a fact is missing.}
+{One card per tool, in ID order, always with all 18 lines (the heading is line 1). Write "Not known yet" where a fact is missing.}
 
 ### AI-001 · {name}
 
 | | |
 |---|---|
-| **What it is used for** | {one plain sentence} |
-| **Status** | {idea / being bought / pilot / in use / stopped} |
-| **Owner** | {job title} |
-| **Built or bought** | {built in-house / bought / feature of other software / public tool}; {vendor, country}; {if sold: to whom and where} |
+| **Version** | {version or release; last major change} |
+| **What it does** | {one or two plain sentences} |
+| **Business owner** | {job title; name only if the user gave it} |
+| **Technical owner** | {who can change or stop it} |
+| **Vendor and country** | {vendor, country; or "None: built in-house"} |
+| **Built or bought** | {built in-house / bought / part of other software / used by staff without approval}; {if sold: to whom and where} |
+| **Status** | {idea / being built / being bought / pilot / in use / retired} |
+| **Who it affects and where** | {groups of people; countries} |
 | **Your role** | {Provider (you built it or sell it) / Deployer (you use someone else's tool) / both} |
-| **Who it affects** | {groups of people} |
 | **Decisions about people** | {none / helps a person decide / decides by itself} |
-| **Personal data** | {none / personal / sensitive}; {leaves the EU: yes, where / no} |
-| **Care needed** | {label from the table above} — {article or annex point}, {High / Medium / Low} confidence |
+| **Personal or sensitive data** | {none / personal / sensitive, which kind} |
+| **Data leaving the EU** | {yes, where / no} |
+| **EU AI Act level** | {label from the table above} — {article or annex point}, {High / Medium / Low} confidence |
+| **Model card** | {yes / no} |
+| **Controls in place** | {one line, or "None"} |
 | **Last reviewed** | {date / never} |
-| **Open question** | {the one missing fact that matters most, and who can answer it; or "None"} |
+| **Open follow-ups** | {at most three, most important first, each with who should do it; or "None"} |
 
 {Only for tools with a full record, add below the card:}
 
-**More detail:** {the known facts from the full record, as short lines: version, first use, technical contact, documentation, who can stop it, logs, training, assessments.} **Still to find out:** {the rest, in one line.}
+**More detail:** {the known facts from the full record, as short lines: first use, vendor's own risk class, instructions for use, human oversight, logs, training, assessments, whether the vendor trains on your data.} **Still to find out:** {the rest, in one line.}
 
 ## For your reviewer: legal basis
 
@@ -75,7 +81,7 @@
 {All fields, one row per tool, header row with the field ids from `record-fields.yaml`. A missing short-record fact is "Unknown". For tools without a full record, leave the full-record columns empty. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
 
 ```csv
-system_id,name,intended_purpose,lifecycle_status,first_in_service,version,in_aims_scope,business_owner,technical_owner,approval_status,sourcing,vendor_product,vendor_country,sold_to,ai_act_role,vendor_classification,eu_link,users,affected_persons,decision_role,public_service,input_data,personal_data,data_outside_eu,vendor_trains_on_data,outputs,ai_definition,prohibited_flag,high_risk_flag,transparency_flag,gpai_flag,screening_tier,confidence,human_oversight,instructions_for_use,logging,literacy,worker_information,assessments,evidence_location,last_reviewed,open_question
+system_id,name,intended_purpose,lifecycle_status,first_in_service,version,in_aims_scope,business_owner,technical_owner,approval_status,sourcing,vendor_product,vendor_country,sold_to,ai_act_role,vendor_classification,eu_link,users,affected_persons,affected_location,decision_role,public_service,input_data,personal_data,data_outside_eu,vendor_trains_on_data,outputs,ai_definition,prohibited_flag,high_risk_flag,transparency_flag,gpai_flag,screening_tier,confidence,model_card,controls_summary,human_oversight,instructions_for_use,logging,literacy,worker_information,assessments,evidence_location,last_reviewed,open_followups
 ```
 
 ---

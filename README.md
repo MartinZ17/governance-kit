@@ -34,7 +34,7 @@ Describe your situation in plain words, in the AI assistant you already use. You
 | Skill | What it does | Status |
 |---|---|---|
 | [`ai-governance-xray`](skills/ai-governance/ai-governance-xray/) | A fast first scan of an organisation's AI use: which systems fall under the EU AI Act, their likely risk category, what applies now and later, and the biggest gaps — each finding tied to an article | ✅ Available |
-| [`ai-system-inventory`](skills/ai-governance/ai-system-inventory/) | An AI register. It asks for the facts it is missing, then gives one 12-line record per AI system — purpose, status, owner, vendor and country, provider or deployer role, affected people, decisions, data, a first EU AI Act flag with its article, last review and open question — plus a CSV and an intake form for departments | ✅ Available |
+| [`ai-system-inventory`](skills/ai-governance/ai-system-inventory/) | An AI register. It asks for the facts it is missing, then gives one 18-line record per AI system — version, purpose, owners, vendor and country, status, affected people, provider or deployer role, decisions, data, a first EU AI Act level with its article, model card, controls, last review and follow-ups — plus a CSV and an intake form for departments | ✅ Available |
 | `ai-act-risk-classification` | Detailed risk classification, role and obligations | Planned |
 | `ai-act-impact-assessment` | FRIA and AI impact assessment through to a finished document | Planned |
 | `ai-policy-generator` | AI acceptable use policy, approval of new AI tools, vendor questionnaire | Planned |
