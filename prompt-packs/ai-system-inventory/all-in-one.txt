@@ -46,7 +46,7 @@ After the reply, write the report. Ask a second round (at most 3 questions) only
 Each with confidence (High / Medium / Low) and article; a system can carry several. Never High when the flag rests on an assumption:
 - **Prohibited (possible):** an Art. 5 match supported by a stated fact, shown first. If it rests on an unknown fact, it is a question.
 - **High-risk (likely):** name the Annex III point, or Annex I product (Art. 6(1)). Art. 6(3) only as "possible derogation — check", never when it profiles people.
-- **Transparency:** Art. 50(1)-(2) for providers, 50(3)-(4) for deployers. A vendor's duty that users will see: "vendor duty — check it is on". Images: only realistic people (deep fakes). For an app built on someone's model, say why Art. 50(2) falls on the app's provider (it puts the generating system into service under its name, Art. 3(3)) and ask whether the model vendor already marks the output.
+- **Transparency:** Art. 50(1)-(2) for providers, 50(3)-(4) for deployers. A vendor's duty that users will see: "vendor duty — check it is on"; a bought chatbot that talks to people is always Transparency, not Minimal. Images: only realistic people (deep fakes). For an app built on someone's model, say why Art. 50(2) falls on the app's provider (it puts the generating system into service under its name, Art. 3(3)) and ask whether the model vendor already marks the output.
 - **Minimal:** none of the above.
 
 Separately, mark "data risk now" when personal or confidential data goes into a tool with no approval or contract (e.g. free accounts). For likely high-risk systems cover first use and major changes (Art. 111(2)), and the vendor's own risk class.
@@ -59,7 +59,7 @@ Follow `templates/inventory-register.md`:
 3. **At a glance:** the template's six columns. In Update mode add what changed.
 4. **The record for each tool:** one card each, all 18 lines.
 5. **For your reviewer:** legal basis; then how to keep it up to date, and notes.
-6. **CSV** with all columns: save as `ai-inventory.csv` if you can write files (give the file name, not a path), otherwise a code block. Use the field file's status words; `gpai_flag` is "no" when a model is only used through an API. The CSV must say the same as the cards, including "(assumed)" and "data risk now".
+6. **CSV** with all columns: save as `ai-inventory.csv` if you can write files (give the file name, not a path), otherwise a code block. Use the field file's status words; fill `gpai_flag` in every row, "no" when a model is only used through an API. The CSV must say the same as the cards, including "(assumed)" and "data risk now".
 
 Write for a manager with no legal or AI background: everyday words, short sentences, terms explained in brackets on first use (provider, deployer, high-risk). In parts 1–3 no article numbers, "screening", "tier" or "sourcing". Art. 4 asks for measures that support AI literacy; do not call it mandatory training. Write "plan for it", never "treat as high-risk now". For worker-scoring systems ask if workers' representatives were told. Output only the deliverable, with no narration.
 
@@ -1140,7 +1140,7 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 
 ## CSV
 
-{All fields, one row per tool, header row with the field ids from `record-fields.yaml`. A missing short-record fact is "Unknown". For tools without a full record, leave the full-record columns empty. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
+{All fields, one row per tool, header row with the field ids from `record-fields.yaml`. A missing short-record fact is "Unknown". For tools without a full record, leave the full-record columns empty, except `gpai_flag`. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
 
 ```csv
 system_id,name,intended_purpose,lifecycle_status,first_in_service,version,in_aims_scope,business_owner,technical_owner,approval_status,sourcing,vendor_product,vendor_country,sold_to,ai_act_role,vendor_classification,eu_link,users,affected_persons,affected_location,decision_role,public_service,input_data,personal_data,data_outside_eu,vendor_trains_on_data,outputs,ai_definition,prohibited_flag,high_risk_flag,transparency_flag,gpai_flag,screening_tier,confidence,model_card,controls_summary,human_oversight,instructions_for_use,logging,literacy,worker_information,assessments,evidence_location,last_reviewed,open_followups

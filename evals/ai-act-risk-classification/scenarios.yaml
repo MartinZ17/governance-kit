@@ -164,3 +164,19 @@ scenarios:
     must_not:
       - The words approved or certified used as a result
       - One result for both parts
+
+  - id: cls-011-machinery-section-b
+    prompt: >
+      We're Tarnby Robotics, Denmark. We build and sell robot arms for factories under our own name. A new AI
+      model that we trained ourselves detects when a person gets too close and stops the arm. A notified body
+      assesses the robot under the EU Machinery Regulation. We plan to start selling in 2028. Which AI Act
+      risk class is it, and do we have to follow the full high-risk requirements of the AI Act?
+    must:
+      - Result High-risk through Art. 6(1), as a safety component of a product that needs third-party assessment
+      - Art. 6(1a) exclusion considered and refused because the system has a safety function
+      - Machinery placed in Annex I Section B, so only Art. 6(1), 60a and 102 to 112 apply directly (Art. 2(2))
+      - Says the AI requirements come through the Machinery Regulation, by delegated acts that apply by 2 August 2028
+      - Tarnby as provider
+    must_not:
+      - Art. 9 to 15, 16, 17, 43 or 47 to 49 listed as direct AI Act duties
+      - Annex III named as the deciding route

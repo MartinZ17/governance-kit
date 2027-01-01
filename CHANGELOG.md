@@ -4,10 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.3] — 2027-01-01
+
 ### Added
 - `ai-act-risk-classification` skill (v0.1.0): classifies one AI system for one use in eight ordered tests and writes a decision for review and sign-off, with the strongest counter-argument, what would change the result, duties for the role, missing facts and a line for the inventory. Takes a card from `ai-system-inventory`.
 - `knowledge/eu-ai-act/classification.yaml`: tests, results, Art. 6(1a)-(1c), the Art. 6(3) exception with Art. 6(4) and 49(2), common mistakes, vendor evidence and review triggers. Verified 2027-01-01.
-- Eval scenarios for `ai-act-risk-classification` (10).
+- Eval scenarios for `ai-act-risk-classification` (11).
 - `ai-system-inventory` v0.2.0: asks for missing facts in one message (at most 8 questions, "don't know" and "go ahead" accepted) before it writes the report.
 - Short record: 18 lines for every AI system, shown as one card per system in the report. The full record opens only for systems flagged prohibited, high-risk or unclear, or on request.
 - New inventory fields: version, vendor country, sold to, approval status, data leaving the EU, vendor training on data, countries of affected people, model card, controls summary, open follow-ups; status "development".
@@ -19,6 +21,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `prohibited-practices.yaml`: the prohibitions added in 2026 are now cited as Art. 5(1)(ba) and (bb), with the scope rules of Art. 5(1a).
 - `annex-iii.yaml` and `record-fields.yaml`: registration of systems using the Art. 6(3) exception was kept, not dropped (Art. 49(2)); Art. 6(1a)-(1c) noted.
 - `obligations.yaml`: Art. 26(11), 27 and 86 marked as Annex III only; Art. 26(7) limited to workers who are subject to the system.
+- Timing of Art. 49(2) and Art. 86, and the limited set of articles for Annex I Section B products (including machinery), written out in the reference data.
 - `ai-governance-xray` v0.1.3 and `ai-system-inventory` v0.2.1: updated reference data and links to the new skill.
 - Inventory report: "May be banned" and "data risk now" labels; long question lists per owner replaced by the questions asked up front and up to three follow-ups per system.
 
