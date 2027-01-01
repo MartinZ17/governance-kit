@@ -1,4 +1,4 @@
-GOVERNANCE KIT: ai-system-inventory v0.1.0: REFERENCE DATA
+GOVERNANCE KIT: ai-system-inventory v0.2.0: REFERENCE DATA
 This file holds the reference data and report template for the instructions. Each section starts with its file path.
 
 ===== FILE: references/knowledge/ai-inventory/record-fields.yaml =====
@@ -6,10 +6,11 @@ meta:
   title: AI system inventory — record fields and why each one is collected
   baseline: >
     Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744; NIST AI RMF 1.0 (NIST AI 100-1,
-    January 2023); ISO/IEC 42001:2023 (clause and control numbers only)
+    January 2023); Regulation (EU) 2016/679 (GDPR); ISO/IEC 42001:2023 (clause and control numbers only)
   source:
     - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
     - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+    - https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf
     - https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf
   verified_on: 2026-12-06
@@ -21,6 +22,9 @@ meta:
     A.4.6. ISO is a paid standard: cite clause numbers, never its text; confirm against a licensed copy.
 
 framework_basis:
+  - framework: NIST AI RMF 1.0
+    ref: GOVERN 1.5
+    summary: Monitoring and periodic review are planned, with roles and a review frequency (refresh triggers).
   - framework: NIST AI RMF 1.0
     ref: GOVERN 1.6
     summary: Mechanisms exist to inventory AI systems, resourced according to the organisation's risk priorities.
@@ -58,6 +62,38 @@ control_status_values:
   Unknown: Not yet asked or not answered — becomes a question to the owner.
   Not needed: Does not apply to this system (say why in a few words).
 
+# The short record: the 12 facts every system gets, shown in the report as one card per system.
+# `from` lists the CSV columns behind each line. `ask` is the question to put to the user when the fact is
+# missing; lines without `ask` are worked out by the skill. One question can cover several systems.
+short_record:
+  - {line: 1, label: ID and name, from: [system_id, name], ask: "What do people call this tool, and what is the product name?"}
+  - {line: 2, label: What it is used for, from: [intended_purpose], ask: "What is it used for here, in one sentence?"}
+  - {line: 3, label: Status, from: [lifecycle_status], ask: "Is it an idea, being bought, in a pilot, in use or stopped?"}
+  - {line: 4, label: Owner, from: [business_owner], ask: "Who is responsible for each tool (job title is enough)?"}
+  - {line: 5, label: "Built or bought, vendor and country", from: [sourcing, vendor_product, vendor_country, sold_to], ask: "Did you build it or buy it? From which vendor, in which country? Do you sell or offer it to others, and where?"}
+  - {line: 6, label: Your role, from: [ai_act_role]}
+  - {line: 7, label: Who it affects, from: [affected_persons], ask: "Whose life or work do its results touch: customers, staff, job applicants, others?"}
+  - {line: 8, label: Decisions about people, from: [decision_role], ask: "Does it decide something about a person by itself, help someone decide, or neither?"}
+  - {line: 9, label: Personal data and where it goes, from: [personal_data, data_outside_eu], ask: "Does personal data go in (any health or other sensitive data)? Does it leave the EU?"}
+  - {line: 10, label: How much care it needs, from: [prohibited_flag, high_risk_flag, transparency_flag, screening_tier, confidence]}
+  - {line: 11, label: Last reviewed, from: [last_reviewed], ask: "Has anyone formally reviewed it, and when?"}
+  - {line: 12, label: Most important open question, from: [open_question]}
+
+# When a system also gets the full record (every field below).
+full_record_when:
+  - Any flag is Prohibited (possible), High-risk (likely) or Unclear.
+  - A missing fact could turn the flag into one of these. When in doubt, open the full record; never settle for Minimal.
+  - The user asks for the full record for every system, e.g. for an ISO/IEC 42001 audit.
+
+# What to ask first when many facts are missing.
+question_priority:
+  - Facts that could reveal a prohibited practice (Art. 5) or an Annex III use (Art. 6(2))
+  - Whether a system decides about people by itself, and who is affected
+  - Built or bought, and whether it is sold or offered to others (decides the role, Art. 3(3)-(4))
+  - Owner, asked once for all systems
+  - Personal data, and whether it leaves the EU (GDPR Chapter V)
+  - Status, vendor country and last review, asked once for all systems
+
 # Each field: id, group, label, essential (must be filled or marked Unknown), why (with reference).
 fields:
   # --- A. Identification
@@ -88,6 +124,13 @@ fields:
     why: >
       Art. 111(2) — high-risk systems already in service before their application date are caught only
       after a significant design change (public-authority use: by 2030-08-02 at the latest).
+  - id: version
+    group: Identification
+    label: Version or release in use, and date of the last major change
+    essential: false
+    why: >
+      A substantial modification (Art. 3(23)) can make a deployer the provider of a high-risk system
+      (Art. 25(1)(b)); a significant design change can end the Art. 111(2) transition.
   - id: in_aims_scope
     group: Identification
     label: Inside the AI management system scope? yes / no / not decided
@@ -103,6 +146,11 @@ fields:
     label: Technical or vendor contact
     essential: false
     why: ISO/IEC 42001 A.3.2.
+  - id: approval_status
+    group: Identification
+    label: Approved for use? yes / no / never asked
+    essential: false
+    why: Finds tools staff use on their own, often through personal accounts; GOVERN 1.6.
 
   # --- B. Sourcing and role
   - id: sourcing
@@ -115,6 +163,18 @@ fields:
     label: Vendor and product, underlying model if known
     essential: false
     why: Vendor instructions for use and documentation (Art. 13, Art. 26(1)); ISO/IEC 42001 A.10; MAP 4.1.
+  - id: vendor_country
+    group: Sourcing and role
+    label: Vendor's country
+    essential: true
+    why: Points to possible transfers of personal data outside the EU (GDPR Chapter V).
+  - id: sold_to
+    group: Sourcing and role
+    label: Sold or offered to others — to whom and in which countries — or "own use only"
+    essential: true
+    why: >
+      Placing a system on the market under your own name makes you the provider (Art. 3(3)) and your
+      customers deployers (Art. 3(4)).
   - id: ai_act_role
     group: Sourcing and role
     label: Organisation's role — provider / deployer / both / other — with article
@@ -171,6 +231,16 @@ fields:
     label: Personal data — none / personal / special category (GDPR Art. 9)
     essential: true
     why: DPIA (GDPR Art. 35, linked by AI Act Art. 26(9)).
+  - id: data_outside_eu
+    group: Data
+    label: Does personal data leave the EU/EEA? yes (where) / no
+    essential: true
+    why: Transfers to third countries need a legal basis (GDPR Chapter V, Art. 44-49).
+  - id: vendor_trains_on_data
+    group: Data
+    label: May the vendor use your data to train its models? yes / no, and where that is agreed
+    essential: false
+    why: A processor may act only on documented instructions (GDPR Art. 28(3)(a)). Free accounts are the usual gap.
   - id: outputs
     group: Data
     label: Output type — score, ranking, classification, recommendation, generated text/image/audio/video, decision
@@ -259,6 +329,11 @@ fields:
     label: Date recorded / last reviewed, and next review
     essential: true
     why: GOVERN 1.6 — the inventory has to be maintained, not built once.
+  - id: open_question
+    group: Controls and evidence
+    label: The one missing fact that matters most, and who can answer it
+    essential: true
+    why: Keeps the next step visible; GOVERN 1.5.
 
 discovery_prompts:
   notes: Places where AI is commonly missed in a first inventory. Ask about each that fits the organisation.
@@ -273,6 +348,23 @@ discovery_prompts:
     - Security and facilities — CCTV analytics, access control, biometric time clocks
     - Models built by analysts or data scientists — notebooks and scoring scripts in production use
     - Pilots, proofs of concept and tools under procurement
+
+# Where to look for systems nobody reported. Offer these as next steps; never add unconfirmed systems.
+discovery_sources:
+  - {where: Contracts and software purchases, look_for: Suppliers or product descriptions that mention AI}
+  - {where: Settings of software already in use, look_for: Assistant, prediction or scoring features that were switched on}
+  - {where: Department heads, look_for: "Tools their teams use, free ones included (send the intake form)"}
+  - {where: Expense claims and card payments, look_for: Subscriptions to AI services bought outside procurement}
+  - {where: Developers and analysts, look_for: Internal tools that call a model through an API, and self-hosted models}
+  - {where: Job adverts and internal channels, look_for: AI tools that teams mention by name}
+
+# When to update the inventory (GOVERN 1.5, 1.6). Intervals are Governance Kit suggestions, not legal deadlines.
+refresh_triggers:
+  - Every three months, go through all records
+  - Before signing for software that contains AI
+  - After an incident involving an AI system
+  - When an owner leaves or changes job
+  - When a system gets a new version, purpose or group of affected people
 
 ===== FILE: references/knowledge/eu-ai-act/annex-iii.yaml =====
 meta:
@@ -826,14 +918,14 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 **Don't forget:** AI features inside software you already use (CRM, HR, helpdesk, ERP, security), office assistants and meeting transcription, public AI tools staff use on their own, pilots, and tools being bought.
 
 ## 1. The system
-1. Name of the tool (and the vendor, if bought).
+1. Name of the tool (and the vendor and its country, if bought).
 2. What do you use it for? One or two sentences.
 3. Status: idea / being bought / pilot / in use / stopped.
 4. Who is the accountable owner (role)? Who is the technical or vendor contact?
 
 ## 2. How you got it
 5. Built in-house / bought and configured or trained on our data / bought and used as-is / a feature inside other software / a public tool staff use on their own.
-6. Is it offered under our name to customers or others outside the organisation?
+6. Is it offered under our name to customers or others outside the organisation? If yes, to whom and in which countries? If it is a public tool: was it approved, and is it used through a company or a personal account?
 
 ## 3. Who it touches
 7. Who uses it, and roughly how many people?
@@ -843,7 +935,7 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 
 ## 4. Data
 11. What data goes in, and from where?
-12. Does it use personal data? Health, biometric or other sensitive data?
+12. Does it use personal data? Health, biometric or other sensitive data? Does any of it leave the EU, and may the vendor train its models on it?
 13. What comes out: a score, ranking, classification, recommendation, generated content or a decision?
 
 ## 5. Controls already in place
@@ -851,7 +943,7 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 15. Do we have the vendor's documentation or instructions for use?
 16. Are logs kept? For how long?
 17. Have users been trained on it?
-18. Has a DPIA, risk assessment or vendor review been done?
+18. Has a DPIA, risk assessment or vendor review been done? When was the tool last reviewed?
 19. If it is used on staff: have workers' representatives been informed?
 
 ---
@@ -876,17 +968,39 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 1. **{Owner, e.g. Head of HR}: {question or action}.** If yes: {what follows, in plain words}.
 2. ...
 
-**Questions for the people who run each tool.** {Group the remaining open questions by owner, one short list each, so they can be sent out as they are. Say "owner not known yet" where that is the case. Include the "possibly missing AI" questions here: categories of AI likely used but not mentioned, for example AI features inside the HR, CRM or helpdesk software, and staff using free chatbots on their own.}
-
 ## Your AI tools at a glance
 
 | ID | Tool | What it is used for | Owner | Your role | How much care it needs |
 |---|---|---|---|---|---|
-| AI-001 | {name} | {one plain sentence} | {job title, or "not known yet"} | {You built it / You use someone else's tool} | {High care (high-risk) / Tell people it is AI / Light touch / Not AI / Check first} |
+| AI-001 | {name} | {one plain sentence} | {job title, or "not known yet"} | {You built it / You use someone else's tool} | {May be banned: act now / High care (high-risk) / Tell people it is AI / Light touch / Not AI / Check first; add "+ data risk now" where it applies} |
 
-**How to read this:** "High care (high-risk)" means AI that can strongly affect people's jobs, money, safety or rights; it comes with heavy rules. "Tell people it is AI" means people must be told when they talk to it or see what it makes. "Check first" means we need one more fact before saying. {Add one line for any other label you used.}
+**How to read this:** "May be banned" means the use matches something the law forbids and needs legal advice now. "High care (high-risk)" means AI that can strongly affect people's jobs, money, safety or rights; it comes with heavy rules. "Tell people it is AI" means people must be told when they talk to it or see what it makes. "Check first" means we need one more fact before saying. "Data risk now" means personal or confidential data may be leaving your control, whatever the AI rules say. {Add one line for any other label you used.}
 
 {Update mode only: **What changed since the last version:** added {IDs}; merged {IDs, and into what}; changed {IDs}; retired {IDs}.}
+
+## The record for each tool
+
+{One card per tool, in ID order, always with these 12 lines. Write "Not known yet" where a fact is missing.}
+
+### AI-001 · {name}
+
+| | |
+|---|---|
+| **What it is used for** | {one plain sentence} |
+| **Status** | {idea / being bought / pilot / in use / stopped} |
+| **Owner** | {job title} |
+| **Built or bought** | {built in-house / bought / feature of other software / public tool}; {vendor, country}; {if sold: to whom and where} |
+| **Your role** | {Provider (you built it or sell it) / Deployer (you use someone else's tool) / both} |
+| **Who it affects** | {groups of people} |
+| **Decisions about people** | {none / helps a person decide / decides by itself} |
+| **Personal data** | {none / personal / sensitive}; {leaves the EU: yes, where / no} |
+| **Care needed** | {label from the table above} — {article or annex point}, {High / Medium / Low} confidence |
+| **Last reviewed** | {date / never} |
+| **Open question** | {the one missing fact that matters most, and who can answer it; or "None"} |
+
+{Only for tools with a full record, add below the card:}
+
+**More detail:** {the known facts from the full record, as short lines: version, first use, technical contact, documentation, who can stop it, logs, training, assessments.} **Still to find out:** {the rest, in one line.}
 
 ## For your reviewer: legal basis
 
@@ -899,6 +1013,10 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 - **Reference baseline:** {meta.baseline from timeline.yaml}, verified {meta.verified_on}.
 - **Notes on flagged tools:** {For each tool flagged Prohibited (possible) or High-risk (likely): two or three sentences with the reasoning and articles, what is still unknown (first put into service, what the vendor says about its class, human oversight, logs, AI literacy, data protection and fundamental rights assessments), and when the duties start, from the timeline data. Name the next step: a qualified reviewer, or the planned `ai-act-risk-classification` skill.}
 
+## Keeping this up to date
+
+{Two or three sentences: who should own the list, when to update it (from `refresh_triggers`), and the places most worth checking for tools nobody mentioned (from `discovery_sources` and `discovery_prompts`, at most four, as questions).}
+
 ## Notes and assumptions
 
 - {Assumptions made where facts were missing; inputs merged as duplicates.}
@@ -907,10 +1025,10 @@ We are making a list of every AI tool we build, buy or use. We need it to know w
 
 ## CSV
 
-{All fields, one row per tool, header row with the field ids from `record-fields.yaml`. Every fact the user did not give stays "Unknown" here. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
+{All fields, one row per tool, header row with the field ids from `record-fields.yaml`. A missing short-record fact is "Unknown". For tools without a full record, leave the full-record columns empty. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
 
 ```csv
-system_id,name,intended_purpose,lifecycle_status,first_in_service,in_aims_scope,business_owner,technical_owner,sourcing,vendor_product,ai_act_role,vendor_classification,eu_link,users,affected_persons,decision_role,public_service,input_data,personal_data,outputs,ai_definition,prohibited_flag,high_risk_flag,transparency_flag,gpai_flag,screening_tier,confidence,human_oversight,instructions_for_use,logging,literacy,worker_information,assessments,evidence_location,last_reviewed
+system_id,name,intended_purpose,lifecycle_status,first_in_service,version,in_aims_scope,business_owner,technical_owner,approval_status,sourcing,vendor_product,vendor_country,sold_to,ai_act_role,vendor_classification,eu_link,users,affected_persons,decision_role,public_service,input_data,personal_data,data_outside_eu,vendor_trains_on_data,outputs,ai_definition,prohibited_flag,high_risk_flag,transparency_flag,gpai_flag,screening_tier,confidence,human_oversight,instructions_for_use,logging,literacy,worker_information,assessments,evidence_location,last_reviewed,open_question
 ```
 
 ---
