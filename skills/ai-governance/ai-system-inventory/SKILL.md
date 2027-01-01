@@ -50,7 +50,7 @@ After the reply, write the report. Ask a second round (at most 3 questions) only
 Each with confidence (High / Medium / Low) and article; a system can carry several. Never High when the flag rests on an assumption:
 - **Prohibited (possible):** an Art. 5 match supported by a stated fact, shown first. If it rests on an unknown fact, it is a question.
 - **High-risk (likely):** name the Annex III point, or Annex I product (Art. 6(1)). Art. 6(3) only as "possible derogation — check", never when it profiles people.
-- **Transparency:** Art. 50(1)-(2) for providers, 50(3)-(4) for deployers. A vendor's duty that users will see: "vendor duty — check it is on". Images: only realistic people (deep fakes). For an app built on someone's model, say why Art. 50(2) falls on the app's provider (it puts the generating system into service under its name, Art. 3(3)) and ask whether the model vendor already marks the output.
+- **Transparency:** Art. 50(1)-(2) for providers, 50(3)-(4) for deployers. A vendor's duty that users will see: "vendor duty — check it is on"; a bought chatbot that talks to people is always Transparency, not Minimal. Images: only realistic people (deep fakes). For an app built on someone's model, say why Art. 50(2) falls on the app's provider (it puts the generating system into service under its name, Art. 3(3)) and ask whether the model vendor already marks the output.
 - **Minimal:** none of the above.
 
 Separately, mark "data risk now" when personal or confidential data goes into a tool with no approval or contract (e.g. free accounts). For likely high-risk systems cover first use and major changes (Art. 111(2)), and the vendor's own risk class.
@@ -63,7 +63,7 @@ Follow `templates/inventory-register.md`:
 3. **At a glance:** the template's six columns. In Update mode add what changed.
 4. **The record for each tool:** one card each, all 18 lines.
 5. **For your reviewer:** legal basis; then how to keep it up to date, and notes.
-6. **CSV** with all columns: save as `ai-inventory.csv` if you can write files (give the file name, not a path), otherwise a code block. Use the field file's status words; `gpai_flag` is "no" when a model is only used through an API. The CSV must say the same as the cards, including "(assumed)" and "data risk now".
+6. **CSV** with all columns: save as `ai-inventory.csv` if you can write files (give the file name, not a path), otherwise a code block. Use the field file's status words; fill `gpai_flag` in every row, "no" when a model is only used through an API. The CSV must say the same as the cards, including "(assumed)" and "data risk now".
 
 Write for a manager with no legal or AI background: everyday words, short sentences, terms explained in brackets on first use (provider, deployer, high-risk). In parts 1–3 no article numbers, "screening", "tier" or "sourcing". Art. 4 asks for measures that support AI literacy; do not call it mandatory training. Write "plan for it", never "treat as high-risk now". For worker-scoring systems ask if workers' representatives were told. Output only the deliverable, with no narration.
 

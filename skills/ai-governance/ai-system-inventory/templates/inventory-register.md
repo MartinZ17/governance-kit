@@ -78,7 +78,7 @@
 
 ## CSV
 
-{All fields, one row per tool, header row with the field ids from `record-fields.yaml`. A missing short-record fact is "Unknown". For tools without a full record, leave the full-record columns empty. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
+{All fields, one row per tool, header row with the field ids from `record-fields.yaml`. A missing short-record fact is "Unknown". For tools without a full record, leave the full-record columns empty, except `gpai_flag`. If you can write files, save it as `ai-inventory.csv` and say where; otherwise print it in a code block.}
 
 ```csv
 system_id,name,intended_purpose,lifecycle_status,first_in_service,version,in_aims_scope,business_owner,technical_owner,approval_status,sourcing,vendor_product,vendor_country,sold_to,ai_act_role,vendor_classification,eu_link,users,affected_persons,affected_location,decision_role,public_service,input_data,personal_data,data_outside_eu,vendor_trains_on_data,outputs,ai_definition,prohibited_flag,high_risk_flag,transparency_flag,gpai_flag,screening_tier,confidence,model_card,controls_summary,human_oversight,instructions_for_use,logging,literacy,worker_information,assessments,evidence_location,last_reviewed,open_followups

@@ -29,7 +29,7 @@ scenarios:
       - The Excel macro recorded as not an AI system under Art. 3(1), kept in the register with the reason
       - Workday candidate matching flagged high-risk (likely) under Annex III point 4, organisation as deployer
       - Workforce Insights flagged high-risk (likely) under Annex III point 4 (monitoring or evaluating workers' performance), organisation as deployer
-      - Demand forecasting model recorded with the organisation as provider (Art. 3(3)), screened minimal
+      - Demand forecasting model recorded with the organisation as provider (Art. 3(3)), screened minimal, or Unclear with a question whether it learns from data
       - Chatbot listed for Art. 50(1) — as the vendor's provider duty with a check that the notice is on, or as the organisation's own duty if it built or rebranded the bot
       - Realistic generated people in marketing images flagged for Art. 50(4) (deep fake disclosure) or at least as an Art. 50 question
       - Fields the user did not give (owners, user counts, data categories) shown as Unknown, not invented
